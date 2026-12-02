@@ -46,7 +46,7 @@ export function ContactModal({ isOpen, onClose }: ContactModalProps) {
     emails: [
       { label: "Primary", value: "rajcadhikari@gmail.com" },
       { label: "Personal", value: "chandulaadhikari@gmail.com" },
-      { label: "University", value: "e19008@eng.pdn.ac.lk" },
+      { label: "University", value: "chandulaj@eng.pdn.ac.lk" },
     ],
     phones: [
       { label: "Mobile 1", value: "+94 711530046" },

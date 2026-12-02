@@ -2,7 +2,7 @@ import type { Project, Experience, Education, Skill, Publication, Achievement, N
 
 export const personalInfo = {
   name: 'Chandula Adhikari',
-  title: 'Research Assistant, MARC — Computational Biology & Machine Learning',
+  title: 'Research Assistant, MARC — Computational Biology & Bioinformatics',
   email: 'rajcadhikari@gmail.com',
   location: 'University of Peradeniya, Sri Lanka',
   phone: '+94 711530046',
@@ -12,22 +12,33 @@ export const personalInfo = {
   image: '/profile-image.jpg',
   resumeUrl: 'https://chandula00.github.io/Documents/Resume_Chandula.pdf',
   researchStatement: [
-    'I work on machine learning **shaped by the biology it describes**, rather than generic architectures borrowed from other domains. My focus is **single-cell genomics**: how genes are regulated, how cells change state, and what can be recovered from sparse, noisy measurements.',
-    'More broadly, I am drawn to **generative modelling across biomedical data**. I want a model\'s assumptions to stay clear enough for biologists and clinicians to question them.',
+    'My research sits at the intersection of **computational biology** and **deep learning**, where measurement and modelling meet: separating true biological signal from technical artifacts such as dropout in **single-cell and spatial transcriptomics**, and modelling **cell-state dynamics** such as RNA velocity.',
+    'I want to build **generative models grounded in gene regulation** whose assumptions stay interpretable, and that show when their estimates should not be trusted.',
   ],
   researchInterests: [
-    'Single-Cell Genomics',
+    'Single-Cell & Spatial Transcriptomics',
     'Generative Modelling',
-    'RNA Velocity & Trajectory Inference',
     'Discrete Diffusion Models',
+    'RNA Velocity & Cell-State Dynamics',
     'Gene Regulation',
-    'Machine Learning for Biology',
-    'Explainable AI',
+    'Dropout Imputation',
+    'Interpretable Machine Learning',
     'Biomedical Imaging',
   ],
 };
 
 export const news: NewsItem[] = [
+  {
+    id: 'news-00',
+    date: 'Sep. 2026',
+    category: 'Submission',
+    title: 'ABSORB submitted to ICLR 2027',
+    description:
+      '"ABSORB: Absorbing-State Discrete Diffusion for Single-Cell Gene Expression Imputation" (first author) — best rank correlation and lowest log-scale RMSE against 9 baselines on every simulated dataset.',
+    url: 'https://openreview.net/forum?id=gzAxr8nkDR',
+    urlLabel: 'OpenReview',
+    highlight: true,
+  },
   {
     id: 'news-0',
     date: 'Sep. 2026',
@@ -51,38 +62,29 @@ export const news: NewsItem[] = [
     highlight: true,
   },
   {
-    id: 'news-2',
-    date: 'July 2026',
-    category: 'Submission',
-    title: 'Discrete diffusion paper for scRNA-seq imputation submitted to AAAI 2027',
-    description:
-      '"Dropout Is the Absorbing State: Discrete Diffusion for Single-Cell Gene Expression Imputation" — best rank correlation and lowest log-scale RMSE against 9 baselines on every dataset tested.',
-    highlight: true,
-  },
-  {
     id: 'news-3',
     date: 'July 2026',
     category: 'Submission',
-    title: 'RCT-PEARL root canal radiograph dataset submitted to Nature Scientific Data',
+    title: 'RCT-PEARL root canal radiograph dataset submitted to Scientific Data',
     description:
-      '"RCT-PEARL: Annotated Periapical Radiograph Dataset for AI-Based Quality Assessment of Root Canal Treatment" — 1,311 anonymized periapical radiographs covering 2,241 root filling instances, with tooth, filling and apex annotations and per-filling quality labels.',
+      '"RCT-PEARL: Annotated Periapical Radiograph Dataset for AI-Based Quality Assessment of Root Canal Treatment" — 1,311 periapical radiographs with 2,241 instance-annotated fillings and per-filling expert quality labels.',
   },
   {
     id: 'news-3b',
-    date: '2026',
+    date: 'July 2026',
     category: 'Certification',
-    title: 'Completed a 100-hour Certificate Course in Molecular Biology & Biotechnology',
+    title: 'Completed a 100-hour Certificate Course on Molecular Biology & Biotechnology',
     description:
-      'Wet-lab and bioinformatics training at the Agricultural Biotechnology Centre, University of Peradeniya — gene regulation, NGS and Sanger sequencing, recombinant DNA cloning, Nanopore transcriptomics and molecular phylogenetics.',
+      'Bench-focused wet-lab and bioinformatics training at the Agricultural Biotechnology Centre, University of Peradeniya — DNA extraction, PCR, molecular cloning, Sanger and Nanopore sequencing data analysis, and molecular phylogenetics.',
   },
   {
     id: 'news-4',
     date: 'June 2026',
     category: 'Position',
-    title: 'Joined the Multidisciplinary AI Research Centre (MARC) as a Research Assistant',
+    title: 'Appointed Research Assistant at MARC and founding coordinator of its Computational Biology & Bioinformatics pillar',
     description:
-      'Leading two research groups at the centre: the Computational Biology & Bioinformatics pillar, and Generative AI for Dermatology.',
-    url: 'https://www.linkedin.com/company/multidisciplinaryai',
+      'Initiated the pillar, which works on single-cell imputation and on inferring developmental trajectories with neural ODEs and implicit neural representations. Also leading generative data augmentation for a dermatology project with MedirAI, Canada.',
+    url: 'https://pdnmarc.github.io/',
     urlLabel: 'MARC',
     highlight: true,
   },
@@ -100,11 +102,21 @@ export const news: NewsItem[] = [
     id: 'news-6',
     date: 'Sep. 2025',
     category: 'Position',
-    title: 'Appointed Temporary Instructor, Department of Computer Engineering',
+    title: 'Appointed Graduate Teaching Assistant (Temporary Instructor), Department of Computer Engineering',
     description:
-      'Teaching laboratory sessions and supervising undergraduate project work, after three years as an Undergraduate Teaching Assistant.',
+      'Went on to serve as instructor-in-charge for two Data Structures & Algorithms courses and the Third Year Project, mentoring 25 project groups.',
     url: 'https://people.ce.pdn.ac.lk/staff/temporary-academic-staff/',
     urlLabel: 'Department',
+  },
+  {
+    id: 'news-6b',
+    date: 'Aug. 2025',
+    category: 'Position',
+    title: 'Joined the Diffusion in Gen AI group at MARC as a Volunteer Research Assistant',
+    description:
+      'Where the absorbing-state discrete diffusion model for single-cell imputation (ABSORB) began.',
+    url: 'https://pdnmarc.github.io/',
+    urlLabel: 'MARC',
   },
   {
     id: 'news-7',
@@ -128,10 +140,19 @@ export const news: NewsItem[] = [
 
 export const projects: Project[] = [
   {
+    id: 'project-0',
+    title: 'ABSORB: Absorbing-State Discrete Diffusion for Single-Cell Imputation',
+    description:
+      'Reformulated scRNA-seq dropout as the absorbing state of a discrete diffusion process. Expression is tokenized into per-gene quantile bins and only candidate dropouts are masked, so measured counts stay fixed; a Transformer denoiser with confidence-first parallel decoding fills the matrix in a few passes. Against 9 baselines at 50–72% dropout, it achieved the best rank correlation (ρ 0.90–0.94) and lowest log-scale RMSE (0.55–0.61) on every simulated dataset, and won 20 of 21 cell-type clustering views on real data. Under review at ICLR 2027; now being extended to spatial transcriptomics.',
+    technologies: ['Python', 'PyTorch', 'Discrete Diffusion', 'Transformers', 'Scanpy', 'AnnData'],
+    githubUrl: 'https://github.com/chandula00/ABSORB',
+    category: 'Single-Cell Genomics',
+  },
+  {
     id: 'project-1',
     title: 'TARVI: Transcription-Factor Aided RNA Velocity Inference',
     description:
-      'Replaced the static per-gene transcription rate used by existing RNA velocity models with cell-specific, TF-regulated rates, injecting a masked learnable TF→gene matrix derived from ENCODE ChIP-seq and ChEA priors into a variational autoencoder. A supervised latent-time head trained with ODE-residual, self-distillation and graph-Laplacian smoothness losses improved pseudotime calibration by 126% over VeloVI across 5 single-cell datasets.',
+      'Existing RNA velocity models share one assumption: a single fixed transcription rate per gene in every cell. TARVI replaces it with cell-specific, TF-regulated rates — a masked, learnable TF→gene matrix built from ENCODE ChIP-seq and ChEA priors inside a variational autoencoder, with a supervised latent-time head and velocity–pseudotime blending. Improved pseudotime calibration over veloVI (Spearman 0.747 vs. 0.331) across 5 single-cell datasets while matching the strongest of 4 baselines (Velocyto, scVelo, veloVI, TFvelo) on velocity direction. Best Paper Award, MERCon 2026.',
     technologies: ['Python', 'PyTorch', 'VAEs', 'scVelo', 'Scanpy', 'ENCODE ChIP-seq', 'ChEA'],
     githubUrl: 'https://github.com/chandula00/TARVI',
     liveUrl: 'https://chandula00.github.io/TARVI/',
@@ -141,17 +162,16 @@ export const projects: Project[] = [
     id: 'project-2',
     title: 'AI-Assisted Quality Assessment of Root Canal Treatment',
     description:
-      'Explainable AI framework for automated root canal treatment quality assessment using 1,000 anonymized intraoral periapical radiographs. The four-stage pipeline — dataset curation, expert-guided annotation, segmentation, and multi-parameter evaluation — enables pixel- and geometry-based analysis of filling length, lateral seal, voids, and irregularities.',
-    technologies: ['Python', 'PyTorch', 'YOLO', 'OpenCV', 'Keras', 'Explainable AI'],
-    githubUrl:
-      'https://github.com/cepdnaclk/e19-4yp-Quality-Assessment-of-Final-Root-Canal-Treatment-Using-Intra-Oral-Periapical-Radiographs',
+      'Final-year project with the Faculty of Dental Sciences (co-lead). An interpretable pipeline — YOLO11n, Mask2Former instance segmentation so multi-rooted teeth are graded root by root, and UPerNet — followed by training-free geometric and intensity rules that grade each filling for length, lateral seal and voids, with visual evidence for every verdict. Reached test accuracies of 0.81, 0.76 and 0.83 (AUC 0.79 and 0.89 for seal and voids), beating a direct ResNet34 classifier on macro-F1 for all three tasks. Built on RCT-PEARL, a public dataset of 1,311 periapical radiographs with 2,241 instance-annotated fillings.',
+    technologies: ['Python', 'PyTorch', 'YOLO11n', 'Mask2Former', 'UPerNet', 'OpenCV', 'Explainable AI'],
+    githubUrl: 'https://github.com/chandula00/RCT-Quality-Assessment',
     category: 'Biomedical Imaging',
   },
   {
     id: 'project-3',
     title: 'Reliability of RNA Velocity in Low-Dimensional Projections',
     description:
-      'Benchmarked custom autoencoder architectures against standard embeddings (PCA, t-SNE, UMAP) across 4 biological datasets, showing that denoising autoencoders better preserve local neighbourhood structure and velocity-field coherence — establishing that the embedding, not the velocity estimator alone, limits trajectory inference. The findings motivated and fed directly into TARVI.',
+      'Computational Bioengineering course project showing that the 2D embedding itself can change the trajectory an RNA velocity field appears to tell. Benchmarked custom autoencoder architectures against standard embeddings (PCA, t-SNE, UMAP) across 4 biological datasets; denoising autoencoders better preserved local neighbourhood structure and velocity-field coherence. The work exposed the models\' shared assumption of one fixed transcription rate per gene in every cell, which led directly to TARVI.',
     technologies: ['Denoising Autoencoders', 'VAEs', 'scVelo', 'Velocyto', 'PCA', 't-SNE', 'UMAP'],
     githubUrl: 'https://github.com/chandula00',
     category: 'Single-Cell Genomics',
@@ -191,28 +211,30 @@ export const experience: Experience[] = [
   {
     id: 'exp-1',
     company: 'Multidisciplinary AI Research Centre (MARC), University of Peradeniya',
-    position: 'Research Assistant',
-    duration: 'June 2026 - Present',
+    position: 'Research Assistant; Founding Coordinator, Computational Biology & Bioinformatics pillar',
+    duration: 'Aug. 2025 - Present',
     description: [
-      'Research post at the University of Peradeniya\'s interdisciplinary AI centre, which coordinates machine learning across engineering, medicine and the life sciences',
-      'Lead two research groups at the centre: the Computational Biology & Bioinformatics pillar, and Generative AI for Dermatology',
-      'Work carried out in this post produced the absorbing-state discrete diffusion imputation model currently under review at AAAI 2027',
+      'Research Assistant and founding coordinator of the Computational Biology & Bioinformatics pillar since June 2026; previously a Volunteer Research Assistant in the Diffusion in Gen AI group (Aug. 2025 - June 2026)',
+      'First author of ABSORB (under review at ICLR 2027), which treats scRNA-seq dropout as the absorbing state of a discrete diffusion process; now extending it to spatial transcriptomics',
+      'Initiated the pillar and coordinate it with faculty supervisors and research assistants; its second direction infers developmental trajectories with neural ODEs and implicit neural representations (INRs)',
+      'Lead generative data augmentation in a dermatology project with MedirAI, Canada, adapting Mask2Lesion (GAN) and Siamese-Diffusion to synthesize clinical images of conditions and skin tones that datasets under-represent',
     ],
-    technologies: ['PyTorch', 'Diffusion Models', 'Transformers', 'Scanpy', 'Single-Cell Genomics'],
+    technologies: ['PyTorch', 'Discrete Diffusion', 'Transformers', 'Neural ODEs', 'INRs', 'GANs', 'Scanpy'],
     logo: '/uop_logo.png',
-    url: 'https://www.linkedin.com/company/multidisciplinaryai',
+    url: 'https://pdnmarc.github.io/',
   },
   {
     id: 'exp-2',
     company: 'Department of Computer Engineering, University of Peradeniya',
-    position: 'Temporary Instructor',
+    position: 'Graduate Teaching Assistant (Temporary Instructor)',
     duration: 'Sep. 2025 - June 2026',
     description: [
-      'Conducted laboratory sessions for undergraduate computer engineering courses',
-      'Prepared tutorials and lab specification sheets',
-      'Supervised and mentored student project work',
+      'Instructor-in-charge for Data Structures & Algorithms II (CO2030, Nov. 2025) and Data Structures & Algorithms I (CO1030, Apr. 2026)',
+      'Instructor-in-charge for the Third Year Project (CO3060, E/21 batch, Nov. 2025 and Apr. 2026), managing and mentoring 25 project groups',
+      'Instructor for Programming for Engineers I (CO1010), Computer Engineering Project (CO227), Data Structures & Algorithms (CO322), Embedded Systems (CO321), Computer Architecture (CO2070), Network Design Principles (CO2080) and Final Year Project I (CO421)',
+      'Conducted laboratory sessions, prepared tutorials and lab specifications, and supervised student projects',
     ],
-    technologies: ['Teaching', 'Course Development', 'Lab Instruction'],
+    technologies: ['Teaching', 'Data Structures & Algorithms', 'Project Supervision', 'Lab Instruction'],
     logo: '/uop_logo.png',
     url: 'https://people.ce.pdn.ac.lk/staff/temporary-academic-staff/',
   },
@@ -249,18 +271,18 @@ export const experience: Experience[] = [
   },
   {
     id: 'exp-5',
-    company: 'cepdnaclk GitHub Organization',
-    position: 'Administrator / Developer',
+    company: 'cepdnaclk GitHub Organization, Department of Computer Engineering',
+    position: 'Developer / Maintainer',
     duration: 'Oct. 2023 - Present',
     description: [
-      'Serve as administrator for the Department of Computer Engineering GitHub organization',
-      'Oversee error resolution and repository management',
-      'Maintain CI/CD pipelines and automation workflows',
-      'Support departmental project hosting and version control',
+      'Administer the department\'s GitHub organization, overseeing error resolution and repository management',
+      'Ran a Git and GitHub workshop for incoming students during orientation',
+      'Coordinated student contributors to the department website across two batches',
+      'Worked with department staff to secure GitHub Student Developer Pack access for students',
     ],
-    technologies: ['Jenkins', 'Jekyll', 'FastAPI', 'GitHub', 'CI/CD'],
+    technologies: ['GitHub', 'Jekyll', 'Jenkins', 'FastAPI', 'CI/CD'],
     logo: '/uop_logo.png',
-    url: 'https://github.com/orgs/cepdnaclk/teams/admins-cepdnaclk-github-io',
+    url: 'https://github.com/cepdnaclk',
   },
 ];
 
@@ -270,16 +292,19 @@ export const education: Education[] = [
     institution: 'University of Peradeniya',
     degree: 'BSc.Eng (Hons.) in Computer Engineering',
     duration: 'Mar. 2021 - Aug. 2025',
-    description: 'Overall GPA: 3.85/4.00\nFinal-Year GPA: 4.00/4.00',
+    description:
+      'Overall GPA: 3.85/4.00\nFinal-Year GPA: 4.00/4.00\nConducted and assessed in English medium; accredited under the Washington Accord.',
     logo: '/uop_logo.png',
     badges: ['Computer Engineering', 'B.Sc. Engineering (Hons.)', 'First Class'],
+    url: 'https://drive.google.com/file/d/1JmbxMyINrJR-r4XjOdukVgmgMV98RO7g/view?usp=sharing',
+    urlLabel: 'Academic transcript',
   },
   {
     id: 'edu-2',
     institution: 'Dharmaraja College, Kandy',
-    degree: 'G.C.E. Advanced Level Examination',
+    degree: 'G.C.E. Advanced Level Examination (University Entrance Examination)',
     duration: 'Jan. 2006 - Dec. 2019',
-    description: 'Z-Score: 2.2069\nRanked 467 out of 19,500+ participants nationwide in the Physical Science stream',
+    description: 'Z-Score: 2.2065 (Aug. 2019)\nTop 2% in Sri Lanka out of 19,500+ candidates',
     logo: '/dharmaraja.png',
     badges: ['Physical Science', 'Advanced Level'],
   },
@@ -289,14 +314,14 @@ export const publications: Publication[] = [
   {
     id: 'pub-1',
     title: 'TARVI: Transcription-Factor Aided RNA Velocity Inference with Supervised Latent Time and Velocity-Pseudotime Blending',
-    authors: 'R.A.J.C. Adhikari, S. Dassanayake, D. Herath',
-    venue: 'MERCon 2026 — IEEE Xplore, pp. 922–927',
+    authors: 'Chandula Adhikari, Sandeep Dassanayake, Damayanthi Herath',
+    venue: 'MERCon 2026 — IEEE Xplore, pp. 922–927 (oral)',
     year: '2026',
     award: 'Best Paper Award — Biomedical Engineering & Instrumentation',
     description: [
       'Replaced the static per-gene transcription rate used by existing RNA velocity models with cell-specific, TF-regulated rates, injecting a masked learnable TF→gene matrix derived from ENCODE ChIP-seq and ChEA regulatory priors into a variational autoencoder — a knowledge-guided constraint that makes the model\'s regulatory assumptions explicit and inspectable.',
       'Introduced a supervised latent-time head trained with ODE-residual, self-distillation and graph-Laplacian smoothness losses, plus post-hoc velocity–pseudotime blending that grounds local velocity vectors in global trajectory topology.',
-      'Improved pseudotime calibration by 126% over VeloVI (Spearman 0.747 vs. 0.331) across 5 single-cell datasets (pancreas, bone marrow, forebrain, chromaffin, scEU organoid), while matching the strongest of 4 baselines on directional metrics.',
+      'Improved pseudotime calibration over veloVI (Spearman 0.747 vs. 0.331) across 5 single-cell datasets (pancreas, bone marrow, forebrain, chromaffin, scEU organoid), while matching the strongest of 4 baselines (Velocyto, scVelo, veloVI, TFvelo) on velocity direction.',
     ],
     url: 'https://doi.org/10.1109/MERCon71835.2026.11691489',
     codeUrl: 'https://github.com/chandula00/TARVI',
@@ -304,35 +329,52 @@ export const publications: Publication[] = [
   },
   {
     id: 'pub-2',
-    title: 'Dropout Is the Absorbing State: Discrete Diffusion for Single-Cell Gene Expression Imputation',
-    authors: 'R.A.J.C. Adhikari et al.',
-    venue: 'AAAI 2027 (submitted July 2026)',
+    title: 'ABSORB: Absorbing-State Discrete Diffusion for Single-Cell Gene Expression Imputation',
+    authors: 'Chandula Adhikari, Sayumi Muthukumarana, Nethali Wijekoon, Roshan Godaliyadda, Mervyn Parakrama Bandara Ekanayake',
+    venue: 'International Conference on Learning Representations (ICLR 2027)',
     year: '2027',
     status: 'Under review',
     description: [
-      'Reformulated scRNA-seq dropout as the absorbing state of a discrete diffusion process: expression is tokenized into per-gene quantile bins and only candidate dropout entries are corrupted toward a reserved [MASK] state, so measured entries stay immutable, non-negativity holds by construction, and each gene receives a full categorical distribution rather than a conditional mean.',
-      'Designed a role-conditioned Transformer denoiser and a confidence-first parallel decoding scheme that exploits the monotonicity of the absorbing chain to reconstruct the matrix in a few passes instead of a full ancestral trajectory.',
-      'Against 9 baselines (MAGIC, scImpute, SAVER, ALRA, DCA, scVI, scIGANs, scIDPMs) on 4 simulated datasets at 50–72% dropout, achieved the best rank correlation (ρ 0.90–0.94) and lowest log-scale RMSE (0.55–0.61) on every dataset, and won 20 of 21 cell-type clustering views across 3 real datasets.',
+      'Reformulated scRNA-seq dropout as the absorbing state of a discrete diffusion process: expression is tokenized into per-gene quantile bins and only candidate dropout entries are corrupted toward a reserved [MASK] state, so measured counts stay fixed, non-negativity holds by construction, and each gene receives a full categorical distribution rather than a conditional mean.',
+      'Designed a Transformer denoiser and a confidence-first parallel decoding scheme that exploits the monotonicity of the absorbing chain to reconstruct the matrix in a few passes instead of a full ancestral trajectory.',
+      'Against 9 baselines (MAGIC, scImpute, SAVER, ALRA, DCA, scVI, scIGANs, scIDPMs, CountsDiff) at 50–72% dropout, achieved the best rank correlation (ρ 0.90–0.94) and lowest log-scale RMSE (0.55–0.61) on every simulated dataset, and won 20 of 21 cell-type clustering views on real data.',
     ],
+    url: 'https://openreview.net/forum?id=gzAxr8nkDR',
+    codeUrl: 'https://github.com/chandula00/ABSORB',
   },
   {
     id: 'pub-2b',
     title: 'RCT-PEARL: Annotated Periapical Radiograph Dataset for AI-Based Quality Assessment of Root Canal Treatment',
-    authors: 'S. Rasnayaka, R.M. Jayasinghe, A. Hewage, M. Fonseka, C. Adhikari, et al.',
-    venue: 'Nature Scientific Data (submitted July 2026)',
+    authors: 'Sumudu Rasnayaka, Rasika Manori Jayasinghe, Anuruddhi Hewage, Manil Fonseka, Chandula Adhikari, Sandeep Dassanayake, Kaumini Adikari, Isuru Nawinne, Roshan Ragel, Ruwan Jayasinghe',
+    venue: 'Scientific Data',
     year: '2026',
-    status: 'Under review',
+    status: 'Under review — awaiting second review',
     description: [
-      'A public dataset of 1,311 anonymized intraoral periapical radiographs of root canal treated teeth, with region annotations for treated teeth and filling instances, root apex keypoints, and per-filling quality labels for filling length, lateral seal, voids, and irregularities — 1,585 treated teeth, 2,241 filling instances and 2,257 apex points, with separated instruments and missed canals marked where visible.',
-      'Performed the anonymization and de-identification of the radiographs (OCR-assisted text removal and inpainting), configured the annotation platform, curated and quality-controlled the released dataset, and co-wrote the manuscript.',
+      'A public dataset of 1,311 anonymized intraoral periapical radiographs of root canal treated teeth, with 2,241 instance-annotated fillings, root apex keypoints, and per-filling expert quality labels for filling length, lateral seal, voids, and irregularities.',
+      'Helped define the annotation protocol, built custom annotation software, and handled de-identification and quality control of the released dataset.',
       'Released with an official train/validation/test split balanced on filling-level label distributions, and benchmarked for treated-tooth and filling instance segmentation (YOLO11n-Seg), root apex keypoint detection (YOLOv8n/YOLO11n-Pose) and per-filling quality classification (ResNet18/34).',
     ],
+    url: 'https://drive.google.com/file/d/1vNGXSrYg1ynOUYflHSfeVK_Rrfe_cPHY/view?usp=sharing',
+  },
+  {
+    id: 'pub-2c',
+    title: 'AI-Assisted Quality Assessment of Root Canal Treatment Using Intra-Oral Periapical Radiographs',
+    authors: 'Chandula Adhikari*†, Sandeep Dassanayake*, Kaumini Adikari, Sumudu Rasnayake, Anuruddhi Hewage, Manori Jayasinghe, Manil Fonseka, Isuru Nawinne, Roshan Ragel, Ruwan Jayasinghe (*co-first authors, †corresponding author)',
+    venue: 'Array (Elsevier)',
+    year: '2026',
+    status: 'In final preparation for submission',
+    description: [
+      'An interpretable pipeline (YOLO11n, Mask2Former instance segmentation so multi-rooted teeth are graded root by root, UPerNet) followed by training-free geometric and intensity rules that grade each filling for length, lateral seal and voids, with visual evidence for every verdict.',
+      'Reached test accuracies of 0.81, 0.76 and 0.83 (AUC 0.79 and 0.89 for seal and voids), beating a direct ResNet34 classifier on macro-F1 for all three tasks.',
+    ],
+    url: 'https://drive.google.com/file/d/1Ky3SEa8yQnRG-IR3cYRdDvU39_PZN6tA/view?usp=sharing',
+    codeUrl: 'https://github.com/chandula00/RCT-Quality-Assessment',
   },
   {
     id: 'pub-3',
     title: 'Uncovering Hidden Temporal Patterns in T20I Cricket Through Ball-by-Ball Data Analysis',
-    authors: 'R.A.J.C. Adhikari et al.',
-    venue: 'ICATC 2025 — IEEE Xplore',
+    authors: 'Chandula Adhikari, Kaumini Adikari, Mansitha Eashwara, Bimbara Rathnayake, Kaushitha Silva, Damayanthi Herath',
+    venue: 'ICATC 2025 — IEEE Xplore (oral)',
     year: '2025',
     description: [
       'Analyzed 165,000+ deliveries from 1,200+ T20I matches (2006–2025) to identify temporal patterns in batting and bowling performance across powerplay, middle, and death overs.',
@@ -342,8 +384,8 @@ export const publications: Publication[] = [
   {
     id: 'pub-4',
     title: 'Optimized Multi-Processor System-on-Chip (MPSoC) Design for Low-Resource JPEG Encoding',
-    authors: 'K.H. Gunawardana, R.A.J.C. Adhikari, I. Nawinne',
-    venue: 'ICAC 2024 — IEEE Xplore',
+    authors: 'Kanishka Gunawardana, Chandula Adhikari, Isuru Nawinne',
+    venue: 'ICAC 2024 — IEEE Xplore, pp. 115–120 (oral)',
     year: '2024',
     description: [
       'Proposed a pipelined MPSoC architecture for efficient JPEG encoding using Altera Nios II/e cores on a Cyclone IV FPGA, integrating custom instructions, FIFO-based inter-core communication, and superscalar enhancements to maximize throughput.',
@@ -363,7 +405,7 @@ export const achievements: Achievement[] = [
   },
   {
     id: 'ach-2',
-    title: 'MoraXtream 8.0',
+    title: 'MoraXtreme 8.0',
     organization: 'IEEE Student Branch, University of Moratuwa',
     date: 'Nov. 2023',
     description: 'National Rank 4 (Out of 450+ teams) | Team: Five4Five | 12-hour algorithmic programming competition',
@@ -395,11 +437,12 @@ export const achievements: Achievement[] = [
 export const certificates: Certificate[] = [
   {
     id: 'cert-1',
-    title: 'Certificate Course in Molecular Biology & Biotechnology (100 hours)',
-    issuer: 'Agricultural Biotechnology Centre, University of Peradeniya',
-    date: '2026',
+    title: 'Certificate Course on Molecular Biology & Biotechnology (100 hours)',
+    issuer: 'Agricultural Biotechnology Centre, Faculty of Agriculture, University of Peradeniya',
+    date: 'May - July 2026',
     description:
-      'Formal wet-lab and bioinformatics training taken to ground my computational work in experimental biology: gene expression regulation and mechanisms, next-generation and Sanger sequencing, genome organization, recombinant DNA cloning, DNA/RNA extraction, PCR, and gel electrophoresis; bioinformatics modules on NCBI resources, primer design, Nanopore transcriptomics analysis, and molecular phylogenetics. (40h theory, 40h practical, 20h assessed independent work.)',
+      'Bench-focused program designed for biology graduates, completed alongside full-time research to see how noise and artifacts enter sequencing data from the bench up. Wet lab: DNA extraction (plant, animal, microbial) and quantification (NanoDrop, Quantus, Bioanalyzer), PCR, agarose gel electrophoresis, molecular cloning (restriction digestion, ligation, competent-cell preparation, bacterial transformation) and Agrobacterium-mediated plant transformation. Bioinformatics: Sanger sequencing and Nanopore transcriptomics data analysis, primer design with NCBI resources, and phylogenetic analysis. Theory: genome organization, PCR variants, Sanger and next-generation sequencing, gene expression regulation, recombinant DNA, gene editing and silencing, DNA barcoding and markers, QTL mapping and molecular phylogenetics. (40h theory, 40h practical, 20h independent learning and assessment.)',
+    url: 'https://drive.google.com/file/d/1cR-jXgpBVFm7HrP5el1FaS6CZeNE29CV/view?usp=sharing',
   },
   {
     id: 'cert-2',
@@ -420,41 +463,43 @@ export const certificates: Certificate[] = [
 
 export const skills: Skill[] = [
   {
-    category: 'Languages',
-    items: ['Python', 'C/C++', 'Java', 'JavaScript', 'TypeScript', 'Verilog HDL', 'ARM Assembly'],
-  },
-  {
-    category: 'Machine & Deep Learning',
-    items: ['PyTorch', 'TensorFlow', 'Keras', 'Scikit-learn', 'Hugging Face Transformers', 'XGBoost'],
-  },
-  {
-    category: 'Model Classes',
-    items: [
-      'Transformers',
-      'Diffusion Models (DDPM/DDIM)',
-      'Absorbing-State Discrete Diffusion',
-      'VAEs & Autoencoders',
-      'CNNs',
-      'ODE-Constrained Neural Models',
-    ],
-  },
-  {
     category: 'Single-Cell & Bioinformatics',
     items: [
       'Scanpy',
       'AnnData',
+      'scvi-tools',
       'scVelo',
       'Velocyto',
       'Seurat',
       'ENCODE ChIP-seq & ChEA',
       'Trajectory Inference',
       'Dropout Imputation',
-      'Cell-Type Clustering',
     ],
   },
   {
+    category: 'Model Classes',
+    items: [
+      'Diffusion Models',
+      'Absorbing-State Discrete Diffusion',
+      'Transformers',
+      'VAEs',
+      'GANs',
+      'Neural ODEs',
+      'Implicit Neural Representations (INRs)',
+      'CNNs',
+    ],
+  },
+  {
+    category: 'ML Frameworks',
+    items: ['PyTorch', 'TensorFlow/Keras', 'Scikit-learn', 'Hugging Face Transformers', 'XGBoost'],
+  },
+  {
+    category: 'Languages',
+    items: ['Python', 'R', 'C/C++', 'Java', 'JavaScript', 'TypeScript', 'Verilog HDL', 'ARM Assembly'],
+  },
+  {
     category: 'Data & Cloud',
-    items: ['NumPy', 'Pandas', 'Matplotlib', 'Seaborn', 'OpenCV', 'Databricks', 'PySpark', 'SQL', 'MLflow', 'Azure DevOps', 'AWS', 'Power BI'],
+    items: ['NumPy', 'Pandas', 'Matplotlib', 'Seaborn', 'OpenCV', 'Databricks', 'PySpark', 'SQL (Spark SQL & T-SQL)', 'MLflow', 'Azure DevOps', 'AWS', 'Power BI'],
   },
   {
     category: 'Developer Tools',

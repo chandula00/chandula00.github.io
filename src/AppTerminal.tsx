@@ -395,6 +395,23 @@ function App() {
                             {edu.description}
                           </div>
                         )}
+                        {edu.url && (
+                          <a
+                            href={edu.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            style={{
+                              display: "inline-block",
+                              marginTop: "1rem",
+                              color: "var(--accent)",
+                              fontSize: "0.9rem",
+                              fontWeight: 600,
+                              textDecoration: "none",
+                            }}
+                          >
+                            {`↗ ${edu.urlLabel ?? "View"}`}
+                          </a>
+                        )}
                       </div>
                     </div>
                   ))}
@@ -1115,7 +1132,7 @@ function App() {
                     className={skillsStyles.footer__text}
                     style={{ marginTop: "0.5rem", fontSize: "0.875rem" }}
                   >
-                    Last updated: 21st September 2026
+                    Last updated: 2nd December 2026
                   </p>
                 </div>
               </footer>

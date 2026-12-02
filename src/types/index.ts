@@ -28,6 +28,8 @@ export interface Education {
   description?: string;
   logo?: string;
   badges?: string[];
+  url?: string;
+  urlLabel?: string;
 }
 
 export interface Achievement {
