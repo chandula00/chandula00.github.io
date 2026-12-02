@@ -1,4 +1,47 @@
-import type { Project, Experience, Education, Skill, Publication, Achievement, NewsItem, Certificate } from '../types';
+import type { Project, Experience, Education, Skill, Publication, Achievement, NewsItem, Certificate, ResearchTheme, ResearchArea } from '../types';
+
+export const researchAreas: ResearchArea[] = [
+  {
+    name: 'Single-Cell & Spatial Transcriptomics',
+    note: 'Recovering biological signal from sparse, noisy expression data',
+    project: 'absorb',
+  },
+  {
+    name: 'Generative Modelling',
+    note: 'Discrete diffusion, VAEs and GANs for biomedical data',
+    project: 'absorb',
+  },
+  {
+    name: 'Discrete Diffusion Models',
+    note: 'Absorbing-state diffusion for gene expression imputation',
+    project: 'absorb',
+  },
+  {
+    name: 'RNA Velocity & Cell-State Dynamics',
+    note: 'How cells move between states over developmental time',
+    project: 'tarvi',
+  },
+  {
+    name: 'Gene Regulation',
+    note: 'Transcription-factor priors built into the model',
+    project: 'tarvi',
+  },
+  {
+    name: 'Dropout Imputation',
+    note: 'Telling technical zeros apart from genes that are truly off',
+    project: 'absorb',
+  },
+  {
+    name: 'Interpretable Machine Learning',
+    note: 'Assumptions and verdicts people can inspect and question',
+    project: 'rct',
+  },
+  {
+    name: 'Biomedical Imaging',
+    note: 'Dental radiographs and dermatology images',
+    project: 'rct',
+  },
+];
 
 export const personalInfo = {
   name: 'Chandula Adhikari',
@@ -9,8 +52,25 @@ export const personalInfo = {
   github: 'https://github.com/chandula00',
   linkedin: 'https://www.linkedin.com/in/janith-chandula-adhikari-5543a5223',
   bio: 'I work on machine learning shaped by the biology it describes, rather than generic architectures borrowed from other domains. My focus is single-cell genomics: how genes are regulated, how cells change state, and what can be recovered from sparse, noisy measurements.',
-  image: '/profile-image.jpg',
-  resumeUrl: 'https://chandula00.github.io/Documents/Resume_Chandula.pdf',
+  image: '/profile-photo.jpg',
+  resumeUrl: '/Documents/Resume_Chandula.pdf',
+  academicEmail: 'chandulaj@eng.pdn.ac.lk',
+  lastUpdated: '2 December 2026',
+  positions: [
+    {
+      role: 'Research Assistant',
+      org: 'Multidisciplinary AI Research Centre (MARC), University of Peradeniya',
+      url: 'https://pdnmarc.github.io/',
+    },
+    {
+      role: 'Founding Coordinator',
+      org: 'Computational Biology & Bioinformatics pillar, MARC',
+    },
+  ],
+  intro:
+    'I am a Research Assistant at the Multidisciplinary AI Research Centre (MARC), University of Peradeniya, where I founded and coordinate the Computational Biology & Bioinformatics pillar. I graduated with First Class Honours in Computer Engineering from Peradeniya in 2025.',
+  outlook:
+    'I am applying to PhD programs in computational biology and bioinformatics, and I am always glad to talk about collaboration.',
   researchStatement: [
     'My research sits at the intersection of **computational biology** and **deep learning**, where measurement and modelling meet: separating true biological signal from technical artifacts such as dropout in **single-cell and spatial transcriptomics**, and modelling **cell-state dynamics** such as RNA velocity.',
     'I want to build **generative models grounded in gene regulation** whose assumptions stay interpretable, and that show when their estimates should not be trusted.',
@@ -26,6 +86,99 @@ export const personalInfo = {
     'Biomedical Imaging',
   ],
 };
+
+export const research: ResearchTheme[] = [
+  {
+    id: 'compbio',
+    title: 'Computational biology',
+    items: [
+      {
+        id: 'absorb',
+        name: 'ABSORB',
+        subtitle: 'Single-cell imputation with absorbing-state discrete diffusion',
+        summary:
+          'Treats scRNA-seq dropout as the absorbing state of a discrete diffusion process, so measured counts stay fixed and only candidate dropouts are filled in.',
+        result:
+          'Best rank correlation (ρ 0.90–0.94) and lowest log-scale RMSE against 9 baselines on every simulated dataset, and 20 of 21 cell-type clustering wins on real data.',
+        status: 'First author, under review at ICLR 2027',
+        details: [
+          'Expression is tokenized into per-gene quantile bins, and only candidate dropouts are masked toward a reserved absorbing state, so non-negativity holds by construction and each gene gets a full categorical distribution rather than a conditional mean.',
+          'A Transformer denoiser with confidence-first parallel decoding fills the matrix in a few passes instead of a full reverse trajectory.',
+          'Baselines: MAGIC, scImpute, SAVER, ALRA, DCA, scVI, scIGANs, scIDPMs and CountsDiff, at 50–72% dropout.',
+          'Now extending it to spatial transcriptomics.',
+        ],
+        links: [
+          { label: 'OpenReview', url: 'https://openreview.net/forum?id=gzAxr8nkDR' },
+          { label: 'Code', url: 'https://github.com/chandula00/ABSORB' },
+        ],
+      },
+      {
+        id: 'tarvi',
+        name: 'TARVI',
+        subtitle: 'Regulation-aware RNA velocity',
+        summary:
+          'Replaces the shared assumption of RNA velocity models, one fixed transcription rate per gene in every cell, with cell-specific rates regulated by transcription factors.',
+        result:
+          'Pseudotime calibration of Spearman 0.747 versus 0.331 for veloVI across 5 single-cell datasets, while matching the strongest of 4 baselines on velocity direction.',
+        status: 'First author, MERCon 2026',
+        award: 'Best Paper Award',
+        details: [
+          'A masked, learnable TF→gene matrix built from ENCODE ChIP-seq and ChEA priors sits inside a variational autoencoder, so the regulatory assumptions stay explicit and inspectable.',
+          'A supervised latent-time head and velocity–pseudotime blending ground local velocity vectors in the global trajectory.',
+          'Baselines: Velocyto, scVelo, veloVI and TFvelo.',
+          'It grew out of a Computational Bioengineering course project showing that the 2D embedding itself can change the trajectory an RNA velocity field appears to tell.',
+        ],
+        links: [
+          { label: 'Paper', url: 'https://doi.org/10.1109/MERCon71835.2026.11691489' },
+          { label: 'Code', url: 'https://github.com/chandula00/TARVI' },
+          { label: 'Project page', url: 'https://chandula00.github.io/TARVI/' },
+        ],
+      },
+      {
+        id: 'trajectories',
+        name: 'Developmental trajectories',
+        subtitle: 'Neural ODEs and implicit neural representations',
+        summary:
+          'The second direction of the Computational Biology & Bioinformatics pillar I coordinate at MARC: inferring developmental trajectories with neural ODEs and implicit neural representations (INRs).',
+        status: 'Ongoing at MARC',
+      },
+    ],
+  },
+  {
+    id: 'imaging',
+    title: 'Biomedical imaging',
+    items: [
+      {
+        id: 'rct',
+        name: 'Root canal treatment assessment',
+        subtitle: 'Interpretable grading of periapical radiographs',
+        summary:
+          'Grades each root filling for length, lateral seal and voids using instance segmentation and training-free geometric and intensity rules, with visual evidence for every verdict.',
+        result:
+          'Test accuracies of 0.81, 0.76 and 0.83 (AUC 0.79 and 0.89 for seal and voids), beating a direct ResNet34 classifier on macro-F1 for all three tasks.',
+        status: 'Co-first and corresponding author, in preparation for Array (Elsevier)',
+        details: [
+          'Pipeline: YOLO11n, Mask2Former instance segmentation so multi-rooted teeth are graded root by root, and UPerNet.',
+          'Built on RCT-PEARL, a public dataset of 1,311 periapical radiographs with 2,241 instance-annotated fillings, now under review at Scientific Data. I helped define the annotation protocol, built the annotation software, and handled de-identification and quality control.',
+          'Final-year project with the Faculty of Dental Sciences, which I co-led.',
+        ],
+        links: [
+          { label: 'Manuscript', url: 'https://drive.google.com/file/d/1Ky3SEa8yQnRG-IR3cYRdDvU39_PZN6tA/view?usp=sharing' },
+          { label: 'Dataset paper', url: 'https://drive.google.com/file/d/1vNGXSrYg1ynOUYflHSfeVK_Rrfe_cPHY/view?usp=sharing' },
+          { label: 'Code', url: 'https://github.com/chandula00/RCT-Quality-Assessment' },
+        ],
+      },
+      {
+        id: 'derm',
+        name: 'Generative augmentation for dermatology',
+        subtitle: 'With MedirAI, Canada',
+        summary:
+          'Adapting Mask2Lesion (GAN) and Siamese-Diffusion to synthesize clinical images of conditions and skin tones that datasets under-represent. I lead the generative augmentation work.',
+        status: 'Ongoing at MARC',
+      },
+    ],
+  },
+];
 
 export const news: NewsItem[] = [
   {
@@ -60,6 +213,7 @@ export const news: NewsItem[] = [
     url: 'https://chandula00.github.io/TARVI/',
     urlLabel: 'Project page',
     highlight: true,
+    links: [{ label: 'LinkedIn post', url: 'https://lnkd.in/p/eMXKQ2ya' }],
   },
   {
     id: 'news-3',
@@ -76,6 +230,7 @@ export const news: NewsItem[] = [
     title: 'Completed a 100-hour Certificate Course on Molecular Biology & Biotechnology',
     description:
       'Bench-focused wet-lab and bioinformatics training at the Agricultural Biotechnology Centre, University of Peradeniya — DNA extraction, PCR, molecular cloning, Sanger and Nanopore sequencing data analysis, and molecular phylogenetics.',
+    links: [{ label: 'LinkedIn post', url: 'https://lnkd.in/p/gvyaXksq' }],
   },
   {
     id: 'news-4',
@@ -135,6 +290,7 @@ export const news: NewsItem[] = [
       'A pipelined multi-processor system-on-chip architecture for low-resource JPEG encoding on a Cyclone IV FPGA.',
     url: 'https://doi.org/10.1109/ICAC64487.2024.10851123',
     urlLabel: 'DOI',
+    links: [{ label: 'LinkedIn post', url: 'https://lnkd.in/p/ey3Cm8kz' }],
   },
 ];
 
@@ -178,6 +334,7 @@ export const projects: Project[] = [
   },
   {
     id: 'project-4',
+    cover: 'beezee',
     title: 'BeeZee: Smart Beehive Monitoring System',
     description:
       'Collaborative research with the Faculty of Agriculture, University of Peradeniya to detect early signs of bee colony abscondment. Designed a cloud-connected data collection unit with sensors (CO₂, humidity, temperature, weight) and camera, integrated into a real-time dashboard, with pollen-carrying bee detection using YOLOv8 and StrongSORT.',
@@ -188,6 +345,7 @@ export const projects: Project[] = [
   },
   {
     id: 'project-5',
+    cover: 'cricvision',
     title: 'CricVision: Optimizing Dynamic Batting Orders in T20 Cricket',
     description:
       'Data-driven system to dynamically optimize batting orders in T20 cricket using machine learning. Built a multi-output regression pipeline to predict batter performance, final team score, and Net Run Rate, deployed via Flask for real-time insights.',
@@ -198,6 +356,7 @@ export const projects: Project[] = [
   },
   {
     id: 'project-6',
+    cover: 'mpsoc',
     title: 'Optimized MPSoC Design for Low-Resource JPEG Encoding',
     description:
       'Pipelined MPSoC architecture for efficient JPEG encoding using Altera Nios II/e cores on a Cyclone IV FPGA. Integrated custom instructions, FIFO-based inter-core communication, and superscalar enhancements to maximize throughput. Published in IEEE Xplore (ICAC 2024).',
@@ -222,6 +381,7 @@ export const experience: Experience[] = [
     technologies: ['PyTorch', 'Discrete Diffusion', 'Transformers', 'Neural ODEs', 'INRs', 'GANs', 'Scanpy'],
     logo: '/uop_logo.png',
     url: 'https://pdnmarc.github.io/',
+    kind: 'research',
   },
   {
     id: 'exp-2',
@@ -237,6 +397,7 @@ export const experience: Experience[] = [
     technologies: ['Teaching', 'Data Structures & Algorithms', 'Project Supervision', 'Lab Instruction'],
     logo: '/uop_logo.png',
     url: 'https://people.ce.pdn.ac.lk/staff/temporary-academic-staff/',
+    kind: 'teaching',
   },
   {
     id: 'exp-3',
@@ -252,6 +413,7 @@ export const experience: Experience[] = [
     technologies: ['Databricks', 'PySpark', 'SQL (Spark SQL & T-SQL)', 'Azure DevOps', 'MLflow', 'Power BI'],
     logo: '/octave.png',
     url: 'https://www.octave.lk/',
+    kind: 'industry',
   },
   {
     id: 'exp-4',
@@ -268,6 +430,7 @@ export const experience: Experience[] = [
     technologies: ['ARM Assembly', 'Verilog HDL', 'AVR', 'C/C++', 'Embedded Systems'],
     logo: '/uop_logo.png',
     url: 'https://people.ce.pdn.ac.lk/students/e19/008/',
+    kind: 'teaching',
   },
   {
     id: 'exp-5',
@@ -283,6 +446,7 @@ export const experience: Experience[] = [
     technologies: ['GitHub', 'Jekyll', 'Jenkins', 'FastAPI', 'CI/CD'],
     logo: '/uop_logo.png',
     url: 'https://github.com/cepdnaclk',
+    kind: 'service',
   },
 ];
 
@@ -293,7 +457,7 @@ export const education: Education[] = [
     degree: 'BSc.Eng (Hons.) in Computer Engineering',
     duration: 'Mar. 2021 - Aug. 2025',
     description:
-      'Overall GPA: 3.85/4.00\nFinal-Year GPA: 4.00/4.00\nConducted and assessed in English medium; accredited under the Washington Accord.',
+      'First Class Honours\nOverall GPA: 3.85/4.00\nFinal-Year GPA: 4.00/4.00\nConducted and assessed in English medium; accredited under the Washington Accord.',
     logo: '/uop_logo.png',
     badges: ['Computer Engineering', 'B.Sc. Engineering (Hons.)', 'First Class'],
     url: 'https://drive.google.com/file/d/1JmbxMyINrJR-r4XjOdukVgmgMV98RO7g/view?usp=sharing',
@@ -317,6 +481,7 @@ export const publications: Publication[] = [
     authors: 'Chandula Adhikari, Sandeep Dassanayake, Damayanthi Herath',
     venue: 'MERCon 2026 — IEEE Xplore, pp. 922–927 (oral)',
     year: '2026',
+    abbr: 'MERCon',
     award: 'Best Paper Award — Biomedical Engineering & Instrumentation',
     description: [
       'Replaced the static per-gene transcription rate used by existing RNA velocity models with cell-specific, TF-regulated rates, injecting a masked learnable TF→gene matrix derived from ENCODE ChIP-seq and ChEA regulatory priors into a variational autoencoder — a knowledge-guided constraint that makes the model\'s regulatory assumptions explicit and inspectable.',
@@ -333,6 +498,7 @@ export const publications: Publication[] = [
     authors: 'Chandula Adhikari, Sayumi Muthukumarana, Nethali Wijekoon, Roshan Godaliyadda, Mervyn Parakrama Bandara Ekanayake',
     venue: 'International Conference on Learning Representations (ICLR 2027)',
     year: '2027',
+    abbr: 'ICLR',
     status: 'Under review',
     description: [
       'Reformulated scRNA-seq dropout as the absorbing state of a discrete diffusion process: expression is tokenized into per-gene quantile bins and only candidate dropout entries are corrupted toward a reserved [MASK] state, so measured counts stay fixed, non-negativity holds by construction, and each gene receives a full categorical distribution rather than a conditional mean.',
@@ -348,6 +514,7 @@ export const publications: Publication[] = [
     authors: 'Sumudu Rasnayaka, Rasika Manori Jayasinghe, Anuruddhi Hewage, Manil Fonseka, Chandula Adhikari, Sandeep Dassanayake, Kaumini Adikari, Isuru Nawinne, Roshan Ragel, Ruwan Jayasinghe',
     venue: 'Scientific Data',
     year: '2026',
+    abbr: 'Sci. Data',
     status: 'Under review — awaiting second review',
     description: [
       'A public dataset of 1,311 anonymized intraoral periapical radiographs of root canal treated teeth, with 2,241 instance-annotated fillings, root apex keypoints, and per-filling expert quality labels for filling length, lateral seal, voids, and irregularities.',
@@ -362,6 +529,7 @@ export const publications: Publication[] = [
     authors: 'Chandula Adhikari*†, Sandeep Dassanayake*, Kaumini Adikari, Sumudu Rasnayake, Anuruddhi Hewage, Manori Jayasinghe, Manil Fonseka, Isuru Nawinne, Roshan Ragel, Ruwan Jayasinghe (*co-first authors, †corresponding author)',
     venue: 'Array (Elsevier)',
     year: '2026',
+    abbr: 'Array',
     status: 'In final preparation for submission',
     description: [
       'An interpretable pipeline (YOLO11n, Mask2Former instance segmentation so multi-rooted teeth are graded root by root, UPerNet) followed by training-free geometric and intensity rules that grade each filling for length, lateral seal and voids, with visual evidence for every verdict.',
@@ -376,6 +544,7 @@ export const publications: Publication[] = [
     authors: 'Chandula Adhikari, Kaumini Adikari, Mansitha Eashwara, Bimbara Rathnayake, Kaushitha Silva, Damayanthi Herath',
     venue: 'ICATC 2025 — IEEE Xplore (oral)',
     year: '2025',
+    abbr: 'ICATC',
     description: [
       'Analyzed 165,000+ deliveries from 1,200+ T20I matches (2006–2025) to identify temporal patterns in batting and bowling performance across powerplay, middle, and death overs.',
     ],
@@ -387,6 +556,7 @@ export const publications: Publication[] = [
     authors: 'Kanishka Gunawardana, Chandula Adhikari, Isuru Nawinne',
     venue: 'ICAC 2024 — IEEE Xplore, pp. 115–120 (oral)',
     year: '2024',
+    abbr: 'ICAC',
     description: [
       'Proposed a pipelined MPSoC architecture for efficient JPEG encoding using Altera Nios II/e cores on a Cyclone IV FPGA, integrating custom instructions, FIFO-based inter-core communication, and superscalar enhancements to maximize throughput.',
     ],
@@ -395,6 +565,14 @@ export const publications: Publication[] = [
 ];
 
 export const achievements: Achievement[] = [
+  {
+    id: 'ach-0',
+    title: 'Best Paper Award, MERCon 2026',
+    organization: 'Moratuwa Engineering Research Conference (IEEE), University of Moratuwa',
+    date: 'Aug. 2026',
+    description: 'Biomedical Engineering & Instrumentation track | Awarded for TARVI: Transcription-Factor Aided RNA Velocity Inference',
+    url: 'https://doi.org/10.1109/MERCon71835.2026.11691489',
+  },
   {
     id: 'ach-1',
     title: 'IEEEXtreme 17.0',

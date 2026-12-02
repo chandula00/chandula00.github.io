@@ -1,0 +1,1176 @@
+// Shared styles. A light Google feel: white space, regular-weight headings,
+// grey hairlines, blue links, pill buttons, tab-style navigation and a
+// search-box command line. Organisation follows a classic academic site.
+
+$container: 64rem;
+$measure: 46rem;
+$bar-height: 4rem;
+$narrow: 880px;
+
+@mixin meta {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+@mixin pill-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  height: 2rem;
+  padding: 0 0.9rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--accent);
+  white-space: nowrap;
+
+  &:hover {
+    background: var(--accent-wash);
+    border-color: transparent;
+    text-decoration: none;
+  }
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -3rem;
+  z-index: 30;
+  padding: 0.5rem 0.75rem;
+  background: var(--paper);
+
+  &:focus {
+    top: 0.75rem;
+  }
+}
+
+/* Header ------------------------------------------------------------------ */
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--paper);
+  border-bottom: 1px solid var(--rule);
+}
+
+.bar {
+  position: relative;
+  max-width: $container;
+  height: $bar-height;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.brand {
+  margin-right: auto;
+  font-size: 1.25rem;
+  font-weight: 400;
+  color: var(--ink);
+  white-space: nowrap;
+
+  &:hover {
+    color: var(--ink);
+    text-decoration: none;
+  }
+}
+
+.nav {
+  align-self: stretch;
+}
+
+.nav ul {
+  height: 100%;
+  display: flex;
+  gap: 0.25rem;
+}
+
+.nav a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding: 0 0.6rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--ink-soft);
+
+  &:hover {
+    color: var(--ink);
+    text-decoration: none;
+  }
+}
+
+// Google-style tab indicator.
+.nav a.navActive {
+  color: var(--accent);
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0.6rem;
+    right: 0.6rem;
+    bottom: 0;
+    height: 3px;
+    border-radius: 3px 3px 0 0;
+    background: var(--accent);
+  }
+}
+
+.searchPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: 15.5rem;
+  height: 2.5rem;
+  padding: 0 0.5rem 0 0.9rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: var(--paper);
+  font-size: 0.875rem;
+  color: var(--ink-soft);
+  text-align: left;
+
+  svg {
+    flex: none;
+  }
+
+  &:hover {
+    border-color: transparent;
+    box-shadow: var(--shadow);
+  }
+}
+
+.searchPillText {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.searchPillKey {
+  flex: none;
+  min-width: 1.5rem;
+  padding: 0 0.35rem;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  font-size: 0.75rem;
+  line-height: 1.4rem;
+  text-align: center;
+}
+
+.iconButton {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  color: var(--ink-soft);
+
+  &:hover {
+    color: var(--ink);
+    background: var(--hover);
+  }
+}
+
+.menuButton {
+  display: none;
+  height: 2.25rem;
+  padding: 0 1rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--accent);
+}
+
+@media (max-width: 1120px) {
+  .searchPill {
+    width: auto;
+    padding-right: 0.5rem;
+  }
+
+  .searchPillText {
+    display: none;
+  }
+}
+
+@media (max-width: $narrow) {
+  .menuButton {
+    display: block;
+  }
+
+  .nav {
+    display: none;
+    position: absolute;
+    top: $bar-height;
+    left: 0;
+    right: 0;
+    padding: 0.5rem 0.75rem 0.75rem;
+    background: var(--paper);
+    border-bottom: 1px solid var(--rule);
+    box-shadow: 0 8px 12px -10px rgba(32, 33, 36, 0.3);
+  }
+
+  .nav.navOpen {
+    display: block;
+  }
+
+  .nav ul {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .nav a {
+    height: auto;
+    padding: 0.7rem 0.75rem;
+    border-radius: 0 999px 999px 0;
+  }
+
+  .nav a.navActive {
+    background: var(--accent-wash);
+
+    &::after {
+      display: none;
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .brand {
+    font-size: 1.0625rem;
+  }
+
+  .bar {
+    gap: 0.5rem;
+    padding: 0 1rem;
+  }
+}
+
+/* Page frame -------------------------------------------------------------- */
+
+.page {
+  max-width: $container;
+  min-height: 60vh;
+  margin: 0 auto;
+  padding: 3rem 1.5rem 0;
+}
+
+.pageHeader {
+  max-width: $measure;
+  margin-bottom: 0.5rem;
+}
+
+.pageTitle {
+  font-size: 2.25rem;
+  font-weight: 400;
+  line-height: 1.25;
+
+  &:focus {
+    outline: none;
+  }
+}
+
+.pageIntro {
+  margin-top: 0.6rem;
+  font-size: 1rem;
+  color: var(--ink-soft);
+}
+
+.section {
+  max-width: $measure;
+  padding-top: 2.75rem;
+  scroll-margin-top: $bar-height + 1rem;
+}
+
+.sectionTitle {
+  margin-bottom: 1rem;
+  font-size: 1.375rem;
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+.group + .group {
+  margin-top: 2rem;
+}
+
+.groupTitle {
+  margin-bottom: 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--accent);
+}
+
+/* Shared bits ------------------------------------------------------------- */
+
+.award {
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+
+  > a,
+  > button {
+    @include pill-button;
+  }
+}
+
+.more {
+  svg {
+    transition: transform 0.15s ease;
+  }
+
+  &[aria-expanded="true"] {
+    background: var(--accent-wash);
+    border-color: transparent;
+
+    svg {
+      transform: rotate(180deg);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .more svg {
+    transition: none;
+  }
+}
+
+.details {
+  margin-top: 0.9rem;
+  padding: 1rem 1.1rem;
+  border-radius: 8px;
+  background: var(--surface);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+
+  li {
+    position: relative;
+    padding-left: 1rem;
+  }
+
+  li + li {
+    margin-top: 0.45rem;
+  }
+
+  li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.65em;
+    width: 0.3rem;
+    height: 0.3rem;
+    border-radius: 50%;
+    background: var(--ink-soft);
+  }
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.points,
+.facts {
+  margin-top: 0.4rem;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+.points li {
+  position: relative;
+  padding-left: 1rem;
+
+  & + li {
+    margin-top: 0.25rem;
+  }
+
+  &::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.65em;
+    width: 0.3rem;
+    height: 0.3rem;
+    border-radius: 50%;
+    background: var(--ink-soft);
+  }
+}
+
+/* Date + body rows (news, awards, positions) ------------------------------ */
+
+.entries {
+  display: grid;
+  gap: 1.4rem;
+}
+
+.entry {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.entryDate {
+  @include meta;
+  padding-top: 0.1rem;
+}
+
+.entryTitle {
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.5;
+
+  a {
+    color: var(--link-title);
+  }
+}
+
+.entryMeta {
+  @include meta;
+
+  a {
+    color: inherit;
+  }
+
+  a:hover {
+    color: var(--accent);
+  }
+}
+
+.entryText {
+  margin-top: 0.3rem;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+.entryLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1.25rem;
+  margin-top: 0.3rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+@media (max-width: 520px) {
+  .entry {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.1rem;
+  }
+}
+
+/* About ------------------------------------------------------------------- */
+
+.about {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 17rem;
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    "intro profile"
+    "body  profile";
+  column-gap: 4rem;
+
+  > :not(.doodles) {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+// Faint science line art framing the name on the About page
+// (src/site/doodles.tsx). Fades out before the bio.
+.doodles {
+  position: absolute;
+  z-index: 0;
+  top: -3rem;
+  left: -1.5rem;
+  right: -1.5rem;
+  opacity: 0.36;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, #000 60%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 60%, transparent 100%);
+
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+}
+
+[data-theme="dark"] .doodles {
+  opacity: 0.28;
+}
+
+@media (max-width: 560px) {
+  .doodles {
+    display: none;
+  }
+}
+
+.aboutIntro {
+  grid-area: intro;
+}
+
+.aboutBody {
+  grid-area: body;
+  max-width: $measure;
+}
+
+.profile {
+  grid-area: profile;
+}
+
+.name {
+  font-family: var(--display);
+  font-size: 2.75rem;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+
+  &:focus {
+    outline: none;
+  }
+}
+
+.role {
+  margin-top: 0.5rem;
+  font-size: 1.125rem;
+  line-height: 1.45;
+}
+
+.place {
+  @include meta;
+  margin-top: 0.15rem;
+}
+
+.bio {
+  margin-top: 2rem;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+
+  p + p {
+    margin-top: 0.9rem;
+  }
+
+  strong {
+    font-weight: 500;
+  }
+}
+
+// Light text on dark reads heavier, so a 400/500 step disappears. Dim the
+// paragraph a touch and make the emphasis fully bold and white.
+[data-theme="dark"] .bio {
+  color: #c4c7cc;
+
+  strong {
+    font-weight: 700;
+    color: #ffffff;
+  }
+}
+
+// About page sections: bold heading followed by a thin rule on the same line.
+.aboutSection {
+  margin-top: 2.75rem;
+
+  .sectionTitle {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-weight: 700;
+
+    &::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--rule);
+    }
+  }
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+
+  li {
+    display: inline-flex;
+    align-items: center;
+    height: 2rem;
+    padding: 0 0.85rem;
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--ink);
+  }
+}
+
+// Research areas: chips with a thin blue line on the left; each links to its
+// project and tints blue on hover.
+.areaChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.areaChip {
+  display: inline-flex;
+  align-items: center;
+  height: 2.375rem;
+  padding: 0 0.95rem 0 0.85rem;
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--accent);
+  border-radius: 4px 8px 8px 4px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--ink);
+  transition: background-color 0.15s ease;
+
+  &:hover {
+    background: var(--accent-wash);
+    color: var(--ink);
+    text-decoration: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .areaChip {
+    transition: none;
+  }
+}
+
+.highlights {
+  display: grid;
+  gap: 1.1rem;
+
+  li {
+    display: grid;
+  }
+}
+
+.highlightName {
+  font-size: 1.125rem;
+  line-height: 1.4;
+  color: var(--link-title);
+}
+
+.highlightSubtitle {
+  font-size: 0.9375rem;
+  color: var(--ink);
+}
+
+.highlightStatus {
+  @include meta;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.75rem;
+}
+
+.seeAll {
+  margin-top: 1.1rem;
+
+  a {
+    @include pill-button;
+  }
+}
+
+.photo {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.card {
+  margin-top: 1rem;
+  padding: 1.1rem 1.25rem 1.1rem;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  background: var(--paper);
+}
+
+.cardBlock {
+  padding-bottom: 0.8rem;
+  margin-bottom: 0.8rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.cardRole {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.cardOrg {
+  @include meta;
+  margin-top: 0.15rem;
+
+  a {
+    color: inherit;
+  }
+
+  a:hover {
+    color: var(--accent);
+  }
+}
+
+.cardLinks {
+  display: grid;
+  gap: 0.15rem;
+  margin: 0 -0.5rem;
+
+  a {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.4rem 0.5rem;
+    border-radius: 8px;
+    font-size: 0.875rem;
+    line-height: 1.4;
+    color: var(--ink);
+    overflow-wrap: anywhere;
+  }
+
+  a:hover {
+    background: var(--hover);
+    text-decoration: none;
+  }
+
+  svg {
+    flex: none;
+    color: var(--ink-soft);
+  }
+}
+
+@media (max-width: $narrow) {
+  .about {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    grid-template-areas:
+      "intro"
+      "profile"
+      "body";
+  }
+
+  .profile {
+    display: grid;
+    grid-template-columns: 9rem minmax(0, 1fr);
+    gap: 1rem;
+    align-items: start;
+    margin-top: 1.75rem;
+    max-width: 36rem;
+  }
+
+  .card {
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .name {
+    font-size: 2.25rem;
+  }
+
+  .profile {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .photo {
+    max-width: 11rem;
+  }
+}
+
+/* Publications (Scholar-like results) ------------------------------------- */
+
+.pubs {
+  display: grid;
+  gap: 1.75rem;
+}
+
+.pubTitle {
+  font-size: 1.125rem;
+  line-height: 1.4;
+
+  a {
+    color: var(--link-title);
+  }
+}
+
+.pubSource {
+  margin-top: 0.2rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--source);
+
+  strong {
+    font-weight: 700;
+  }
+}
+
+.pubNotes {
+  @include meta;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.9rem;
+  margin-top: 0.15rem;
+}
+
+/* Projects ---------------------------------------------------------------- */
+
+.sectionWide {
+  max-width: 58rem;
+}
+
+.work {
+  display: grid;
+  grid-template-columns: 15.5rem minmax(0, 1fr);
+  gap: 1.75rem;
+  align-items: start;
+  padding: 0 0 1.75rem;
+  scroll-margin-top: $bar-height + 1rem;
+
+  & + & {
+    padding-top: 1.75rem;
+    border-top: 1px solid var(--rule);
+  }
+}
+
+.workBody {
+  min-width: 0;
+}
+
+// Drawn covers (src/site/covers.tsx) share one frame: 3:2, light dotted
+// background, thin border, rounded corners.
+.cover {
+  aspect-ratio: 3 / 2;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: var(--surface);
+  background-image: radial-gradient(var(--rule) 1px, transparent 1.2px);
+  background-size: 12px 12px;
+  background-position: 6px 6px;
+
+  svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .work {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .cover {
+    max-width: 24rem;
+  }
+}
+
+.workTitle {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.3;
+}
+
+.workName {
+  font-size: 1.375rem;
+  font-weight: 400;
+}
+
+.workSubtitle {
+  margin-top: 0.2rem;
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+
+.workStatus {
+  @include meta;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.9rem;
+  margin-top: 0.4rem;
+}
+
+.workSummary {
+  margin-top: 0.7rem;
+}
+
+.workResult {
+  margin-top: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  background: var(--surface);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+.workTech {
+  @include meta;
+  margin-top: 0.5rem;
+}
+
+/* Skills ------------------------------------------------------------------ */
+
+.skills {
+  display: grid;
+}
+
+.skillRow {
+  display: grid;
+  grid-template-columns: 11rem minmax(0, 1fr);
+  gap: 1rem;
+  padding: 0.6rem 0;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+
+  & + & {
+    border-top: 1px solid var(--rule);
+  }
+
+  dt {
+    font-weight: 500;
+  }
+
+  dd {
+    color: var(--ink-soft);
+  }
+}
+
+@media (max-width: 520px) {
+  .skillRow {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+}
+
+/* Footer (light grey bar) ------------------------------------------------- */
+
+.footer {
+  margin-top: 5rem;
+  background: var(--footer-bg);
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+}
+
+.footerTop {
+  border-bottom: 1px solid var(--rule);
+
+  .footerInner {
+    padding-top: 0.9rem;
+    padding-bottom: 0.9rem;
+    font-size: 0.9375rem;
+  }
+}
+
+.footerInner {
+  max-width: $container;
+  margin: 0 auto;
+  padding: 1rem 1.5rem;
+
+  .footerTop + & {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem 2rem;
+    padding-bottom: 1.25rem;
+  }
+
+  kbd,
+  code {
+    padding: 0.05rem 0.35rem;
+    border-radius: 4px;
+    background: var(--paper);
+    color: var(--ink);
+  }
+}
+
+.footerLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+
+  a {
+    color: var(--ink-soft);
+  }
+
+  a:hover {
+    color: var(--ink);
+  }
+}
+
+.footerMeta {
+  flex-basis: 100%;
+}
+
+/* Command line (search-box style) ----------------------------------------- */
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 11vh 1rem 1rem;
+  background: rgba(32, 33, 36, 0.32);
+}
+
+.console {
+  width: min(40rem, 100%);
+  max-height: 72vh;
+  display: flex;
+  flex-direction: column;
+  border-radius: 24px;
+  background: var(--paper);
+  box-shadow: var(--shadow-raised);
+  overflow: hidden;
+}
+
+.prompt {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  height: 3rem;
+  margin: 0 0.9rem;
+  padding: 0 0.4rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.promptSign {
+  display: grid;
+  place-items: center;
+  color: var(--ink-soft);
+}
+
+.promptInput {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  font-family: var(--mono);
+  font-size: 1rem;
+
+  &::placeholder {
+    font-family: var(--sans);
+    color: var(--ink-soft);
+  }
+}
+
+.consoleError {
+  margin: 0 0.9rem;
+  padding: 0.65rem 0.4rem;
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  color: #d93025;
+
+  [data-theme="dark"] & {
+    color: #f28b82;
+  }
+}
+
+.commandList {
+  overflow-y: auto;
+  padding: 0.4rem 0;
+
+  li {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    padding: 0.5rem 1.3rem;
+    cursor: pointer;
+  }
+}
+
+.commandActive {
+  background: var(--hover);
+}
+
+.commandPrompt {
+  flex: none;
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  color: var(--ink-soft);
+}
+
+.commandName {
+  flex: none;
+  min-width: 9.5rem;
+  font-family: var(--mono);
+  font-size: 0.9375rem;
+
+  .commandActive & {
+    color: var(--accent);
+  }
+}
+
+.commandDesc {
+  min-width: 0;
+  font-size: 0.875rem;
+  color: var(--ink-soft);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.consoleHint {
+  padding: 0.6rem 1.3rem 0.75rem;
+  border-top: 1px solid var(--rule);
+  font-size: 0.75rem;
+  color: var(--ink-soft);
+
+  kbd {
+    padding: 0 0.3rem;
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+  }
+}
+
+@media (max-width: 480px) {
+  .commandList li {
+    flex-wrap: wrap;
+    gap: 0 0.6rem;
+  }
+
+  .commandDesc {
+    flex-basis: 100%;
+    padding-left: 1.2rem;
+    white-space: normal;
+  }
+
+  .consoleHint {
+    display: none;
+  }
+}

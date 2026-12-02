@@ -7,6 +7,8 @@ export interface Project {
   githubUrl?: string;
   liveUrl?: string;
   image?: string;
+  /** Cover drawing id from src/site/covers.tsx. */
+  cover?: string;
 }
 
 export interface Experience {
@@ -18,6 +20,8 @@ export interface Experience {
   technologies?: string[];
   logo?: string;
   url?: string;
+  /** Groups entries on the CV-style experience list. */
+  kind?: 'research' | 'teaching' | 'industry' | 'service';
 }
 
 export interface Education {
@@ -58,6 +62,39 @@ export interface Publication {
   webUrl?: string;
   status?: string;
   award?: string;
+  /** Short venue label shown in the publication badge, e.g. "ICLR". */
+  abbr?: string;
+}
+
+export interface ResearchArea {
+  name: string;
+  note: string;
+  /** Research item id the card links to, e.g. "absorb". */
+  project?: string;
+}
+
+export interface ResearchLink {
+  label: string;
+  url: string;
+}
+
+export interface ResearchItem {
+  /** Short handle used by the command line, e.g. `cat absorb`. */
+  id: string;
+  name: string;
+  subtitle: string;
+  summary: string;
+  result?: string;
+  status: string;
+  award?: string;
+  details?: string[];
+  links?: ResearchLink[];
+}
+
+export interface ResearchTheme {
+  id: string;
+  title: string;
+  items: ResearchItem[];
 }
 
 export interface NewsItem {
@@ -68,6 +105,8 @@ export interface NewsItem {
   description?: string;
   url?: string;
   urlLabel?: string;
+  /** Extra links shown after the main one, e.g. a LinkedIn post. */
+  links?: ResearchLink[];
   highlight?: boolean;
 }
 
