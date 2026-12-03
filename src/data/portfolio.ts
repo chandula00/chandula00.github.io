@@ -45,6 +45,7 @@ export const researchAreas: ResearchArea[] = [
 
 export const personalInfo = {
   name: 'Chandula Adhikari',
+  fullName: 'Rathnayaka Adhikarige Janith Chandula Adhikari',
   title: 'Research Assistant, MARC — Computational Biology & Bioinformatics',
   /** MARC people page the title line links to. */
   titleUrl: 'https://pdnmarc.github.io/people/chandula_adhikari/',
@@ -53,6 +54,7 @@ export const personalInfo = {
   phone: '+94 711530046',
   github: 'https://github.com/chandula00',
   linkedin: 'https://www.linkedin.com/in/janith-chandula-adhikari-5543a5223',
+  departmentProfile: 'https://people.ce.pdn.ac.lk/students/e19/008/',
   bio: 'I work on machine learning shaped by the biology it describes, rather than generic architectures borrowed from other domains. My focus is single-cell genomics: how genes are regulated, how cells change state, and what can be recovered from sparse, noisy measurements.',
   image: '/profile-photo.jpg',
   resumeUrl: '/Documents/Resume_Chandula.pdf',

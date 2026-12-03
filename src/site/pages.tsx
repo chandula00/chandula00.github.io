@@ -23,6 +23,7 @@ import {
   MoreToggle,
   PageHeader,
   SectionTitle,
+  UniversityIcon,
 } from "./ui";
 import {
   highlightSelf,
@@ -133,6 +134,12 @@ export function AboutPage() {
               <ExternalLink href={personalInfo.linkedin}>
                 <LinkedInIcon />
                 LinkedIn
+              </ExternalLink>
+            </li>
+            <li>
+              <ExternalLink href={personalInfo.departmentProfile}>
+                <UniversityIcon />
+                Student profile
               </ExternalLink>
             </li>
           </ul>

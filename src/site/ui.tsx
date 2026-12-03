@@ -139,6 +139,13 @@ export const ExternalArrowIcon = () => (
   </svg>
 );
 
+export const UniversityIcon = () => (
+  <svg {...iconProps}>
+    <path d="M3 9.5 12 4l9 5.5M4.5 20h15M3.5 20h17" />
+    <path d="M6 10.5V17M10 10.5V17M14 10.5V17M18 10.5V17M5 17h14" />
+  </svg>
+);
+
 export const SearchIcon = () => (
   <svg {...iconProps} width={18} height={18}>
     <circle cx="11" cy="11" r="6.5" />

@@ -206,6 +206,10 @@ export function CvPage({ item }: { item?: string }) {
               <td>{personalInfo.name}</td>
             </tr>
             <tr>
+              <th scope="row">Full name</th>
+              <td>{personalInfo.fullName}</td>
+            </tr>
+            <tr>
               <th scope="row">Position</th>
               <td>
                 {personalInfo.positions.map((position) => (
@@ -250,6 +254,8 @@ export function CvPage({ item }: { item?: string }) {
                 <ExternalLink href={personalInfo.linkedin}>LinkedIn</ExternalLink>
                 {", "}
                 <ExternalLink href={personalInfo.titleUrl}>MARC profile</ExternalLink>
+                {", "}
+                <ExternalLink href={personalInfo.departmentProfile}>Student profile</ExternalLink>
               </td>
             </tr>
           </tbody>
