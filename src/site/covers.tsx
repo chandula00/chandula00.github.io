@@ -856,6 +856,162 @@ function MpsocCover() {
   );
 }
 
+/* Obstacle Bot ------------------------------------------------------------- */
+// A top-down swarm arena: small swarm robots, a static obstacle bot and a
+// moving one with their sensing ranges, and one robot's path curving around
+// the obstacle to its goal.
+
+function SwarmBot({ x, y, angle, led }: { x: number; y: number; angle: number; led: string }) {
+  return (
+    <g transform={`translate(${x} ${y}) rotate(${angle})`}>
+      <g filter="url(#obs-shadow)">
+        <rect x={-6} y={-11} width={12} height={3.4} rx={1.5} fill="#3c4043" />
+        <rect x={-6} y={7.6} width={12} height={3.4} rx={1.5} fill="#3c4043" />
+        <circle r={8.6} fill="url(#obs-swarm-shell)" stroke="#9aa0a6" strokeWidth={0.5} />
+      </g>
+      {[-4, -1.5, 1, 3.5].map((wx) => (
+        <g key={wx} stroke="#5f6368" strokeWidth={0.5}>
+          <line x1={wx} y1={-11} x2={wx} y2={-7.6} />
+          <line x1={wx} y1={7.6} x2={wx} y2={11} />
+        </g>
+      ))}
+      <circle r={5.6} fill="url(#obs-pcb)" />
+      <path d="M-3.5 -1.5H-0.5V2.5H3M-1 -4V-2M1.5 -4.2V0.5" fill="none" stroke="#ffffff" strokeWidth={0.35} opacity={0.55} />
+      <rect x={6.3} y={-2.3} width={3.2} height={4.6} rx={0.9} fill="#202124" />
+      <circle cx={8.6} cy={0} r={0.9} fill="#5f6368" />
+      <circle cx={-2.6} cy={1.4} r={3} fill={led} opacity={0.3} />
+      <circle cx={-2.6} cy={1.4} r={1.5} fill={led} />
+    </g>
+  );
+}
+
+function ObstacleBot({ x, y, angle }: { x: number; y: number; angle: number }) {
+  const sensors = [-60, -30, 0, 30, 60];
+  return (
+    <g transform={`translate(${x} ${y}) rotate(${angle})`}>
+      <g filter="url(#obs-shadow)">
+        <rect x={-8.5} y={-16} width={17} height={4.6} rx={2} fill="#2b2d30" />
+        <rect x={-8.5} y={11.4} width={17} height={4.6} rx={2} fill="#2b2d30" />
+        <circle r={13.2} fill="url(#obs-shell)" />
+      </g>
+      {[-6, -3, 0, 3, 6].map((wx) => (
+        <g key={wx} stroke="#5f6368" strokeWidth={0.6}>
+          <line x1={wx} y1={-16} x2={wx} y2={-11.4} />
+          <line x1={wx} y1={11.4} x2={wx} y2={16} />
+        </g>
+      ))}
+      <circle r={10.2} fill="none" stroke={R} strokeWidth={2.4} />
+      <circle r={7} fill="url(#obs-plate)" />
+      <circle r={7} fill="none" stroke="#ffffff" strokeWidth={0.5} opacity={0.35} />
+      {sensors.map((a) => {
+        const rad = (a * Math.PI) / 180;
+        return (
+          <rect
+            key={a}
+            x={-1.4}
+            y={-1}
+            width={2.8}
+            height={2}
+            rx={0.6}
+            fill="#202124"
+            transform={`translate(${(11.6 * Math.cos(rad)).toFixed(2)} ${(11.6 * Math.sin(rad)).toFixed(2)}) rotate(${a + 90})`}
+          />
+        );
+      })}
+      <polygon points="4.4,0 -1.6,-3 -1.6,3" fill="#ffffff" opacity={0.9} />
+    </g>
+  );
+}
+
+function Crosshair({ x, y, color }: { x: number; y: number; color: string }) {
+  return (
+    <g stroke={color} strokeWidth={1.3} fill="none" strokeLinecap="round">
+      <circle cx={x} cy={y} r={6.5} />
+      <circle cx={x} cy={y} r={1.6} fill={color} />
+      <path d={`M${x - 10} ${y}H${x - 8}M${x + 8} ${y}H${x + 10}M${x} ${y - 10}V${y - 8}M${x} ${y + 8}V${y + 10}`} />
+    </g>
+  );
+}
+
+const OBS_PATH: [P, P, P, P][] = [
+  [[62, 150], [92, 148], [104, 128], [124, 126]],
+  [[124, 126], [150, 124], [166, 108], [172, 90]],
+  [[172, 90], [178, 70], [206, 48], [242, 44]],
+];
+
+function ObstacleBotCover() {
+  const last = OBS_PATH[OBS_PATH.length - 1];
+  const end = bez(last[0], last[1], last[2], last[3], 1);
+  const dir = bezTangent(last[0], last[1], last[2], last[3], 1);
+  const S: P = [132, 88];
+  const D: P = [220, 134];
+  const target: P = [186, 114];
+  return (
+    <>
+      <defs>
+        <Shadow id="obs-shadow" />
+        <pattern id="obs-grid" width="16" height="16" patternUnits="userSpaceOnUse">
+          <path d="M16 0H0V16" fill="none" style={RULE} strokeWidth={0.5} />
+        </pattern>
+        <radialGradient id="obs-swarm-shell" cx="0.35" cy="0.3" r="0.8">
+          <stop offset="0" stopColor="#ffffff" />
+          <stop offset="0.6" stopColor="#e8eaed" />
+          <stop offset="1" stopColor="#bdc1c6" />
+        </radialGradient>
+        <radialGradient id="obs-pcb" cx="0.35" cy="0.3" r="0.8">
+          <stop offset="0" stopColor="#5bb974" />
+          <stop offset="1" stopColor="#137333" />
+        </radialGradient>
+        <radialGradient id="obs-shell" cx="0.35" cy="0.3" r="0.8">
+          <stop offset="0" stopColor="#80868b" />
+          <stop offset="1" stopColor="#202124" />
+        </radialGradient>
+        <radialGradient id="obs-plate" cx="0.35" cy="0.3" r="0.8">
+          <stop offset="0" stopColor="#f6aea9" />
+          <stop offset="0.55" stopColor="#ea4335" />
+          <stop offset="1" stopColor="#a50e0e" />
+        </radialGradient>
+      </defs>
+
+      <rect x={12} y={14} width={276} height={172} rx={8} style={CARD} strokeWidth={0.6} filter="url(#obs-shadow)" />
+      <rect x={18} y={20} width={264} height={160} rx={4} fill="url(#obs-grid)" />
+      <rect x={18} y={20} width={264} height={160} rx={4} fill="none" style={INK} strokeWidth={0.9} opacity={0.5} />
+
+      {/* Sensing ranges: the static obstacle holds still, the dynamic one moves. */}
+      <circle cx={S[0]} cy={S[1]} r={27} fill={R} opacity={0.06} />
+      <circle cx={S[0]} cy={S[1]} r={27} fill="none" stroke={R} strokeWidth={0.9} strokeDasharray="2.5 2.5" opacity={0.6} />
+      <circle cx={D[0]} cy={D[1]} r={24} fill={R} opacity={0.05} />
+      <circle cx={D[0]} cy={D[1]} r={24} fill="none" stroke={R} strokeWidth={0.9} strokeDasharray="2.5 2.5" opacity={0.5} />
+
+      {/* The dynamic obstacle's trail and the position it is driving to. */}
+      <g opacity={0.16}>
+        <ObstacleBot x={266} y={162} angle={-149} />
+      </g>
+      <g opacity={0.32}>
+        <ObstacleBot x={243} y={148} angle={-149} />
+      </g>
+      <path d={`M${D[0] - 16} ${D[1] - 9.5}L${target[0] + 8} ${target[1] + 4.5}`} stroke={R} strokeWidth={1.2} strokeDasharray="2 2.5" strokeLinecap="round" />
+      <Crosshair x={target[0]} y={target[1]} color={R} />
+
+      {/* A swarm robot's path bending around the static obstacle to its goal. */}
+      {OBS_PATH.map((c, i) => (
+        <path key={i} d={pathD(c)} fill="none" stroke={B} strokeWidth={1.5} strokeDasharray="3.5 3" strokeLinecap="round" />
+      ))}
+      <polygon points={arrowHead(end, dir, 4.2)} fill={B} />
+      <Crosshair x={258} y={44} color={B} />
+
+      <ObstacleBot x={S[0]} y={S[1]} angle={90} />
+      <ObstacleBot x={D[0]} y={D[1]} angle={-149} />
+
+      <SwarmBot x={50} y={151} angle={-4} led={G} />
+      <SwarmBot x={38} y={110} angle={-35} led={B} />
+      <SwarmBot x={92} y={165} angle={-8} led={Y} />
+      <SwarmBot x={60} y={52} angle={25} led={R} />
+      <SwarmBot x={262} y={84} angle={-110} led={G} />
+    </>
+  );
+}
+
 /* Registry ----------------------------------------------------------------- */
 
 const COVERS: Record<string, { draw: () => ReactNode; label: string }> = {
@@ -867,6 +1023,7 @@ const COVERS: Record<string, { draw: () => ReactNode; label: string }> = {
   beezee: { draw: BeezeeCover, label: "A wooden beehive with a sensor unit, bees in flight, cloud upload and a monitoring dashboard" },
   cricvision: { draw: CricvisionCover, label: "Predicted runs by batting position with one batter promoted, beside a cricket ball and stumps" },
   mpsoc: { draw: MpsocCover, label: "An image tile with JPEG blocks feeding a four-core chip with queues between the cores" },
+  obstaclebot: { draw: ObstacleBotCover, label: "A top-down swarm arena where a robot's path curves around a static obstacle bot while a second obstacle bot drives to a new position" },
 };
 
 export function ProjectCover({ id }: { id?: string }) {

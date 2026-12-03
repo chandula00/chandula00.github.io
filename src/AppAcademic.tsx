@@ -5,12 +5,12 @@ import type { Command } from "./site/CommandLine";
 import {
   AboutPage,
   AwardsPage,
-  CvPage,
   NewsPage,
   ProjectsPage,
   PublicationsPage,
   TeachingPage,
 } from "./site/pages";
+import { CvPage } from "./site/CvPage";
 import { PAGES, broadcastExpand, navigate, pageHref, useRoute } from "./site/router";
 import type { PageId } from "./site/router";
 import { ExternalLink, MoonIcon, SearchIcon, SunIcon } from "./site/ui";
@@ -25,7 +25,7 @@ const PAGE_KEYWORDS: Record<PageId, string> = {
   projects: "research work",
   teaching: "courses",
   awards: "competitions certificates training",
-  cv: "resume positions experience education skills",
+  cv: "resume positions experience education skills teaching service references",
 };
 
 function isTypingTarget(target: EventTarget | null) {
@@ -161,7 +161,7 @@ function App() {
       page = <AwardsPage />;
       break;
     case "cv":
-      page = <CvPage />;
+      page = <CvPage item={route.item} />;
       break;
     default:
       page = <AboutPage />;

@@ -1175,3 +1175,314 @@ $narrow: 880px;
     display: none;
   }
 }
+
+/* CV ---------------------------------------------------------------------- */
+// One card per section, as on al-folio CV pages: a date badge and place on
+// the left of each row, the role and details on the right.
+
+.cv {
+  max-width: 56rem;
+
+  .actions {
+    margin-top: 1rem;
+
+    svg {
+      color: currentColor;
+    }
+  }
+}
+
+.cvNav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 1.5rem 0 0.5rem;
+
+  a {
+    padding: 0.25rem 0.75rem;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--ink-soft);
+  }
+
+  a:hover {
+    background: var(--accent-wash);
+    border-color: transparent;
+    color: var(--accent);
+    text-decoration: none;
+  }
+}
+
+.cvCard {
+  margin-top: 1rem;
+  padding: 1.25rem 1.5rem 0.4rem;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  background: var(--paper);
+  scroll-margin-top: $bar-height + 1rem;
+}
+
+.cvCardTitle {
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--rule);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.cvGroup {
+  padding-top: 1rem;
+
+  .groupTitle {
+    margin-bottom: 0;
+  }
+}
+
+.cvList > li + li {
+  border-top: 1px solid var(--rule);
+}
+
+.cvRow {
+  display: grid;
+  grid-template-columns: 8.5rem minmax(0, 1fr);
+  gap: 1.25rem;
+  padding: 1.1rem 0;
+}
+
+.cvWhen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  text-align: center;
+}
+
+.cvBadge {
+  display: inline-block;
+  min-width: 6.5rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background: var(--accent-wash);
+  color: var(--accent-strong);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.cvPlace {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 0.25rem;
+  font-size: 0.75rem;
+  line-height: 1.35;
+  color: var(--ink-soft);
+
+  svg {
+    flex: none;
+    margin-top: 0.05rem;
+  }
+}
+
+.cvTitle {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.45;
+
+  a {
+    color: var(--link-title);
+  }
+}
+
+.cvOrg {
+  margin-top: 0.1rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.cvNote {
+  font-size: 0.875rem;
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.cvAuthors {
+  margin-top: 0.15rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+
+  strong {
+    font-weight: 700;
+    color: var(--ink);
+  }
+}
+
+.cvVenue {
+  font-size: 0.875rem;
+  font-style: italic;
+  line-height: 1.5;
+}
+
+.cvBody {
+  min-width: 0;
+
+  .points {
+    margin-top: 0.5rem;
+  }
+
+  .award {
+    font-size: 0.875rem;
+  }
+}
+
+.cvTools {
+  margin-top: 0.45rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+
+  span {
+    margin-right: 0.35rem;
+    font-weight: 500;
+    color: var(--ink);
+  }
+}
+
+.cvCourses {
+  margin-top: 0.6rem;
+
+  ul {
+    display: grid;
+    gap: 0.15rem;
+    margin-top: 0.2rem;
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: 4.25rem minmax(0, 1fr);
+    gap: 0.5rem;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+
+  code {
+    padding-top: 0.1rem;
+    font-family: var(--mono);
+    font-size: 0.8125rem;
+    color: var(--ink-soft);
+  }
+}
+
+.cvCoursesLabel {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.cvCourseWhen {
+  margin-left: 0.5rem;
+  font-size: 0.8125rem;
+  color: var(--ink-soft);
+}
+
+.cvTable {
+  width: 100%;
+  margin: 0.5rem 0 0.75rem;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+
+  th,
+  td {
+    padding: 0.4rem 0;
+    vertical-align: top;
+    text-align: left;
+  }
+
+  th {
+    width: 8.5rem;
+    padding-right: 1.25rem;
+    font-weight: 500;
+  }
+
+  tr + tr {
+    border-top: 1px solid var(--rule);
+  }
+}
+
+.cvLine {
+  display: block;
+}
+
+.cvProse {
+  padding: 0.9rem 0 1rem;
+  font-size: 0.9375rem;
+  line-height: 1.65;
+
+  p + p {
+    margin-top: 0.6rem;
+  }
+
+  strong {
+    font-weight: 700;
+  }
+}
+
+.cvRefs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1rem 1.5rem;
+  padding: 1rem 0 1.1rem;
+
+  li {
+    padding-left: 0.9rem;
+    border-left: 3px solid var(--accent);
+  }
+}
+
+.cvRefRole {
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.cvRefMail {
+  margin-top: 0.3rem;
+  font-size: 0.875rem;
+}
+
+.cv .skills {
+  padding: 0.25rem 0 0.6rem;
+}
+
+@media (max-width: 640px) {
+  .cvCard {
+    padding: 1rem 1rem 0.3rem;
+  }
+
+  .cvRow {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.6rem;
+  }
+
+  .cvWhen {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+    text-align: left;
+  }
+
+  .cvBadge {
+    min-width: 0;
+  }
+
+  .cvTable th {
+    width: 6rem;
+    padding-right: 0.75rem;
+  }
+}

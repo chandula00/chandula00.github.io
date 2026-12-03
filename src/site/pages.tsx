@@ -7,10 +7,8 @@ import {
   publications,
   projects,
   experience,
-  education,
   achievements,
   certificates,
-  skills,
 } from "../data/portfolio";
 import type { Publication, ResearchItem } from "../types";
 import { pageHref, useExpandAll } from "./router";
@@ -468,7 +466,7 @@ export function TeachingPage() {
             >
               <ul className={s.points}>
                 {exp.description.map((point, i) => (
-                  <li key={i}>{point}</li>
+                  <li key={i}>{renderEmphasis(point)}</li>
                 ))}
               </ul>
             </Entry>
@@ -529,100 +527,6 @@ export function AwardsPage() {
             </Entry>
           ))}
         </ul>
-      </section>
-    </>
-  );
-}
-
-/* CV ---------------------------------------------------------------------- */
-
-const POSITION_GROUPS = [
-  { kind: "research", label: "Research" },
-  { kind: "teaching", label: "Teaching" },
-  { kind: "industry", label: "Industry" },
-  { kind: "service", label: "Service" },
-] as const;
-
-export function CvPage() {
-  return (
-    <>
-      <PageHeader
-        title="CV"
-        intro={
-          <>
-            Positions, education and skills. The full CV is also available as a{" "}
-            <ExternalLink href={personalInfo.resumeUrl}>PDF</ExternalLink>.
-          </>
-        }
-      />
-
-      <section className={s.section} aria-labelledby="cv-positions">
-        <SectionTitle id="cv-positions">Positions</SectionTitle>
-        {POSITION_GROUPS.map((group) => {
-          const entries = experience.filter((exp) => exp.kind === group.kind);
-          if (entries.length === 0) return null;
-          return (
-            <div key={group.kind} className={s.group}>
-              <h3 className={s.groupTitle}>{group.label}</h3>
-              <ul className={s.entries}>
-                {entries.map((exp) => (
-                  <Entry
-                    key={exp.id}
-                    date={exp.duration}
-                    title={exp.position}
-                    meta={
-                      exp.url ? (
-                        <ExternalLink href={exp.url}>{exp.company}</ExternalLink>
-                      ) : (
-                        exp.company
-                      )
-                    }
-                  >
-                    <ul className={s.points}>
-                      {exp.description.map((point, i) => (
-                        <li key={i}>{point}</li>
-                      ))}
-                    </ul>
-                  </Entry>
-                ))}
-              </ul>
-            </div>
-          );
-        })}
-      </section>
-
-      <section className={s.section} aria-labelledby="cv-education">
-        <SectionTitle id="cv-education">Education</SectionTitle>
-        <ul className={s.entries}>
-          {education.map((edu) => (
-            <Entry key={edu.id} date={edu.duration} title={edu.degree} meta={edu.institution}>
-              {edu.description && (
-                <ul className={s.facts}>
-                  {edu.description.split("\n").map((line) => (
-                    <li key={line}>{line}</li>
-                  ))}
-                </ul>
-              )}
-              {edu.url && (
-                <p className={s.entryLinks}>
-                  <ExternalLink href={edu.url}>{edu.urlLabel ?? "Details"}</ExternalLink>
-                </p>
-              )}
-            </Entry>
-          ))}
-        </ul>
-      </section>
-
-      <section className={s.section} aria-labelledby="cv-skills">
-        <SectionTitle id="cv-skills">Technical skills</SectionTitle>
-        <dl className={s.skills}>
-          {skills.map((group) => (
-            <div key={group.category} className={s.skillRow}>
-              <dt>{group.category}</dt>
-              <dd>{group.items.join(", ")}</dd>
-            </div>
-          ))}
-        </dl>
       </section>
     </>
   );

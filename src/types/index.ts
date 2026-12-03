@@ -97,6 +97,40 @@ export interface ResearchTheme {
   items: ResearchItem[];
 }
 
+export interface CvCourse {
+  code: string;
+  name: string;
+  /** When it ran, e.g. "Nov. 2025". */
+  when?: string;
+}
+
+/** One row on the CV page: date badge and place on the left, details on the right. */
+export interface CvEntry {
+  id: string;
+  /** Short range for the badge, e.g. "2025 – present". */
+  date: string;
+  location?: string;
+  title: string;
+  url?: string;
+  org?: string;
+  orgUrl?: string;
+  /** Smaller italic lines: sub-roles, exact dates, collaborators. */
+  notes?: string[];
+  /** Bullet points; **bold** marks key phrases. */
+  points?: string[];
+  courseGroups?: { label: string; courses: CvCourse[] }[];
+  links?: ResearchLink[];
+  tools?: string[];
+}
+
+export interface CvReference {
+  name: string;
+  url?: string;
+  credentials: string;
+  roles: string[];
+  email: string;
+}
+
 export interface NewsItem {
   id: string;
   date: string;

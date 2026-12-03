@@ -265,6 +265,7 @@ export const news: NewsItem[] = [
       'Went on to serve as instructor-in-charge for two Data Structures & Algorithms courses and the Third Year Project, mentoring 25 project groups.',
     url: 'https://people.ce.pdn.ac.lk/staff/temporary-academic-staff/',
     urlLabel: 'Department',
+    links: [{ label: 'E/21 Third Year Projects', url: 'https://projects.ce.pdn.ac.lk/3yp/e21/' }],
   },
   {
     id: 'news-6b',
@@ -347,6 +348,16 @@ export const projects: Project[] = [
     category: 'IoT & Computer Vision',
   },
   {
+    id: 'project-7',
+    cover: 'obstaclebot',
+    title: 'Obstacle Bot: Obstacle Robot Swarm for Swarm Robotics',
+    description:
+      'Obstacle Bots are robots for the Department of Computer Engineering\'s swarm robotics arena (Pera-Swarm). They move to target positions while avoiding collisions, and can be programmed as either static or dynamic obstacles for swarm experiments. I updated their firmware with collision avoidance algorithms and integrated them with the existing platform, enabling studies of dynamic obstacle scenarios (Mar. 2024 – Nov. 2025).',
+    technologies: ['Embedded firmware', 'Collision avoidance', 'Swarm robotics'],
+    githubUrl: 'https://github.com/Pera-Swarm',
+    category: 'Robotics',
+  },
+  {
     id: 'project-5',
     cover: 'cricvision',
     title: 'CricVision: Optimizing Dynamic Batting Orders in T20 Cricket',
@@ -393,7 +404,7 @@ export const experience: Experience[] = [
     duration: 'Sep. 2025 - June 2026',
     description: [
       'Instructor-in-charge for Data Structures & Algorithms II (CO2030, Nov. 2025) and Data Structures & Algorithms I (CO1030, Apr. 2026)',
-      'Instructor-in-charge for the Third Year Project (CO3060, E/21 batch, Nov. 2025 and Apr. 2026), managing and mentoring 25 project groups',
+      'Instructor-in-charge for the Third Year Project (CO3060, E/21 batch, Nov. 2025 and Apr. 2026), managing and mentoring [25 project groups](https://projects.ce.pdn.ac.lk/3yp/e21/)',
       'Instructor for Programming for Engineers I (CO1010), Computer Engineering Project (CO227), Data Structures & Algorithms (CO322), Embedded Systems (CO321), Computer Architecture (CO2070), Network Design Principles (CO2080) and Final Year Project I (CO421)',
       'Conducted laboratory sessions, prepared tutorials and lab specifications, and supervised student projects',
     ],
