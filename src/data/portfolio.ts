@@ -108,7 +108,7 @@ export const research: ResearchTheme[] = [
         status: 'First author, under review at ICLR 2027',
         details: [
           'Expression is tokenized into per-gene quantile bins, and only candidate dropouts are masked toward a reserved absorbing state, so non-negativity holds by construction and each gene gets a full categorical distribution rather than a conditional mean.',
-          'A Transformer denoiser with confidence-first parallel decoding fills the matrix in a few passes instead of a full reverse trajectory.',
+          'A Transformer denoiser fills every masked entry in a single forward pass. One-shot decoding works well because the absorbing-state model learns the full distribution of the missing values, so no iterative reverse trajectory is needed.',
           'Baselines: MAGIC, scImpute, SAVER, ALRA, DCA, scVI, scIGANs, scIDPMs and CountsDiff, at 50–72% dropout.',
           'Now extending it to spatial transcriptomics.',
         ],
@@ -305,7 +305,7 @@ export const projects: Project[] = [
     id: 'project-0',
     title: 'ABSORB: Absorbing-State Discrete Diffusion for Single-Cell Imputation',
     description:
-      'Reformulated scRNA-seq dropout as the absorbing state of a discrete diffusion process. Expression is tokenized into per-gene quantile bins and only candidate dropouts are masked, so measured counts stay fixed; a Transformer denoiser with confidence-first parallel decoding fills the matrix in a few passes. Against 9 baselines at 50–72% dropout, it achieved the best rank correlation (ρ 0.90–0.94) and lowest log-scale RMSE (0.55–0.61) on every simulated dataset, and won 20 of 21 cell-type clustering views on real data. Under review at ICLR 2027; now being extended to spatial transcriptomics.',
+      'Reformulated scRNA-seq dropout as the absorbing state of a discrete diffusion process. Expression is tokenized into per-gene quantile bins and only candidate dropouts are masked, so measured counts stay fixed; a Transformer denoiser fills the matrix in a single forward pass. Against 9 baselines at 50–72% dropout, it achieved the best rank correlation (ρ 0.90–0.94) and lowest log-scale RMSE (0.55–0.61) on every simulated dataset, and won 20 of 21 cell-type clustering views on real data. Under review at ICLR 2027; now being extended to spatial transcriptomics.',
     technologies: ['Python', 'PyTorch', 'Discrete Diffusion', 'Transformers', 'Scanpy', 'AnnData'],
     githubUrl: 'https://github.com/chandula00/ABSORB',
     category: 'Single-Cell Genomics',
@@ -518,7 +518,7 @@ export const publications: Publication[] = [
     status: 'Under review',
     description: [
       'Reformulated scRNA-seq dropout as the absorbing state of a discrete diffusion process: expression is tokenized into per-gene quantile bins and only candidate dropout entries are corrupted toward a reserved [MASK] state, so measured counts stay fixed, non-negativity holds by construction, and each gene receives a full categorical distribution rather than a conditional mean.',
-      'Designed a Transformer denoiser and a confidence-first parallel decoding scheme that exploits the monotonicity of the absorbing chain to reconstruct the matrix in a few passes instead of a full ancestral trajectory.',
+      'Designed a Transformer denoiser that reconstructs the matrix in a single forward pass. Because the absorbing-state model learns the full conditional distribution of the masked entries, one-shot decoding performs strongly without a full ancestral trajectory.',
       'Against 9 baselines (MAGIC, scImpute, SAVER, ALRA, DCA, scVI, scIGANs, scIDPMs, CountsDiff) at 50–72% dropout, achieved the best rank correlation (ρ 0.90–0.94) and lowest log-scale RMSE (0.55–0.61) on every simulated dataset, and won 20 of 21 cell-type clustering views on real data.',
     ],
     url: 'https://openreview.net/forum?id=gzAxr8nkDR',

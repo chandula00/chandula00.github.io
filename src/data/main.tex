@@ -241,7 +241,7 @@
             \vspace{-12pt}
             \resumeItemListStart
             \resumeItem{Reformulated scRNA-seq dropout as the \textbf{absorbing state of a discrete diffusion process}: expression is tokenized into per-gene quantile bins and only candidate dropout entries are corrupted toward a reserved \texttt{[MASK]} state, so measured entries stay immutable, non-negativity holds by construction, and each gene receives a full categorical distribution rather than a conditional mean.}
-            \resumeItem{Designed a role-conditioned Transformer denoiser and a \textbf{confidence-first parallel decoding} scheme that exploits the monotonicity of the absorbing chain to reconstruct the matrix in a few passes instead of a full ancestral trajectory.}
+            \resumeItem{Designed a role-conditioned Transformer denoiser that reconstructs the matrix in a \textbf{single forward pass}; because the absorbing-state model learns the full conditional distribution of the masked entries, one-shot decoding performs strongly without a full ancestral trajectory.}
             \resumeItem{Against \textbf{9 baselines} (MAGIC, scImpute, SAVER, ALRA, DCA, scVI, scIGANs, scIDPMs) on 4 simulated datasets at 50--72\% dropout, achieved the best rank correlation ($\rho$ 0.90--0.94) and lowest log-scale RMSE (0.55--0.61) on every dataset, and won \textbf{20 of 21} cell-type clustering views across 3 real datasets.}
           \resumeItemListEnd
 

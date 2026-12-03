@@ -66,7 +66,7 @@ export const cvResearch: CvEntry[] = [
     points: [
       '**Founded the Computational Biology & Bioinformatics pillar** and coordinate it with faculty supervisors and research assistants. Its two directions are single-cell imputation and inferring developmental trajectories with **neural ODEs** and **implicit neural representations (INRs)**.',
       '**ABSORB** (first author, under review at ICLR 2027), which began in the Diffusion in Gen AI group: reformulated scRNA-seq dropout as the **absorbing state of a discrete diffusion process**. Expression is tokenized into per-gene quantile bins and only candidate dropouts are masked, so measured counts stay fixed, non-negativity holds by construction, and each gene gets a full categorical distribution rather than a conditional mean.',
-      'Designed a Transformer denoiser with **confidence-first parallel decoding**, which uses the monotonicity of the absorbing chain to fill the matrix in a few passes instead of a full reverse trajectory.',
+      'Designed a Transformer denoiser that fills the matrix in a **single forward pass**. Because the absorbing-state model learns the full distribution of the masked entries, one-shot decoding performs strongly without a full reverse trajectory.',
       'Against **9 baselines** (MAGIC, scImpute, SAVER, ALRA, DCA, scVI, scIGANs, scIDPMs, CountsDiff) at 50–72% dropout, achieved the best rank correlation (ρ 0.90–0.94) and lowest log-scale RMSE (0.55–0.61) on every simulated dataset, and won **20 of 21** cell-type clustering views on real data. Now extending it to **spatial transcriptomics**.',
     ],
     links: [
