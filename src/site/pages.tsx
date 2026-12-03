@@ -17,6 +17,7 @@ import { pageHref, useExpandAll } from "./router";
 import {
   CvIcon,
   Entry,
+  ExternalArrowIcon,
   ExternalLink,
   GitHubIcon,
   LinkedInIcon,
@@ -72,7 +73,12 @@ export function AboutPage() {
         <h1 className={s.name} tabIndex={-1} data-page-title>
           {personalInfo.name}
         </h1>
-        <p className={s.role}>{personalInfo.title}</p>
+        <p className={s.role}>
+          <ExternalLink href={personalInfo.titleUrl} className={s.orgLink}>
+            {personalInfo.title}
+            <ExternalArrowIcon />
+          </ExternalLink>
+        </p>
         <p className={s.place}>{personalInfo.location}</p>
       </div>
 
@@ -90,7 +96,10 @@ export function AboutPage() {
               <p className={s.cardRole}>{position.role}</p>
               <p className={s.cardOrg}>
                 {position.url ? (
-                  <ExternalLink href={position.url}>{position.org}</ExternalLink>
+                  <ExternalLink href={position.url} className={s.orgLink}>
+                    {position.org}
+                    <ExternalArrowIcon />
+                  </ExternalLink>
                 ) : (
                   position.org
                 )}
@@ -102,6 +111,12 @@ export function AboutPage() {
               <a href={`mailto:${personalInfo.academicEmail}`}>
                 <MailIcon />
                 {personalInfo.academicEmail}
+              </a>
+            </li>
+            <li>
+              <a href={`mailto:${personalInfo.email}`}>
+                <MailIcon />
+                {personalInfo.email}
               </a>
             </li>
             <li>

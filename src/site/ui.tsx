@@ -125,6 +125,13 @@ export const LinkedInIcon = () => (
   </svg>
 );
 
+/** Small up-right arrow marking a link that opens another site. */
+export const ExternalArrowIcon = () => (
+  <svg {...iconProps} width={12} height={12} strokeWidth={2.2}>
+    <path d="M8 16 16 8M9 8h7v7" />
+  </svg>
+);
+
 export const SearchIcon = () => (
   <svg {...iconProps} width={18} height={18}>
     <circle cx="11" cy="11" r="6.5" />

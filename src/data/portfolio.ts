@@ -46,6 +46,8 @@ export const researchAreas: ResearchArea[] = [
 export const personalInfo = {
   name: 'Chandula Adhikari',
   title: 'Research Assistant, MARC — Computational Biology & Bioinformatics',
+  /** MARC people page the title line links to. */
+  titleUrl: 'https://pdnmarc.github.io/people/chandula_adhikari/',
   email: 'rajcadhikari@gmail.com',
   location: 'University of Peradeniya, Sri Lanka',
   phone: '+94 711530046',
@@ -65,6 +67,7 @@ export const personalInfo = {
     {
       role: 'Founding Coordinator',
       org: 'Computational Biology & Bioinformatics pillar, MARC',
+      url: 'https://pdnmarc.github.io/projects/computational_biology/',
     },
   ],
   intro:

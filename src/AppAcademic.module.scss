@@ -730,12 +730,13 @@ $narrow: 880px;
 .cardOrg {
   @include meta;
   margin-top: 0.15rem;
+}
 
-  a {
-    color: inherit;
-  }
-
-  a:hover {
+.orgLink {
+  svg {
+    display: inline-block;
+    margin-left: 0.25rem;
+    vertical-align: -0.05em;
     color: var(--accent);
   }
 }
