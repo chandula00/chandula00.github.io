@@ -164,7 +164,7 @@ export const research: ResearchTheme[] = [
         status: 'Co-first and corresponding author, in preparation for Array (Elsevier)',
         details: [
           'Pipeline: YOLO11n, Mask2Former instance segmentation so multi-rooted teeth are graded root by root, and UPerNet.',
-          'Built on RCT-PEARL, a public dataset of 1,311 periapical radiographs with 2,241 instance-annotated fillings, accepted for publication in Scientific Data (Nature Portfolio). I helped define the annotation protocol, built the annotation software, and handled de-identification and quality control.',
+          'Built on RCT-PEARL, a public dataset of 1,311 periapical radiographs with 2,241 instance-annotated fillings, accepted for publication in Scientific Data (Nature Portfolio, IF 7.2). I helped define the annotation protocol, built the annotation software, and handled de-identification and quality control.',
           'Final-year project with the Faculty of Dental Sciences, which I co-led.',
         ],
         links: [
@@ -190,7 +190,7 @@ export const news: NewsItem[] = [
     id: 'news-rct-pearl-accepted',
     date: 'Dec. 2026',
     category: 'Publication',
-    title: 'RCT-PEARL dataset paper accepted for publication in Scientific Data (Nature Portfolio)',
+    title: 'RCT-PEARL dataset paper accepted for publication in Scientific Data (Nature Portfolio, IF 7.2)',
     description:
       '"RCT-PEARL: Annotated Periapical Radiograph Dataset for AI-Based Quality Assessment of Root Canal Treatment" — a public dataset of 1,311 periapical radiographs with 2,241 instance-annotated fillings and per-filling expert quality labels.',
     url: 'https://drive.google.com/file/d/1vNGXSrYg1ynOUYflHSfeVK_Rrfe_cPHY/view?usp=sharing',
@@ -539,7 +539,7 @@ export const publications: Publication[] = [
     id: 'pub-2b',
     title: 'RCT-PEARL: Annotated Periapical Radiograph Dataset for AI-Based Quality Assessment of Root Canal Treatment',
     authors: 'Sumudu Rasnayaka, Rasika Manori Jayasinghe, Anuruddhi Hewage, Manil Fonseka, Chandula Adhikari, Sandeep Dassanayake, Kaumini Adikari, Isuru Nawinne, Roshan Ragel, Ruwan Jayasinghe',
-    venue: 'Scientific Data (Nature Portfolio), accepted for publication',
+    venue: 'Scientific Data (Nature Portfolio, IF 7.2), accepted for publication',
     year: '2026',
     abbr: 'Sci. Data',
     description: [

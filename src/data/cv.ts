@@ -119,7 +119,7 @@ export const cvResearch: CvEntry[] = [
     notes: ['Co-lead, Jan. 2025 – present'],
     points: [
       'A four-stage pipeline (dataset curation, expert-guided annotation, segmentation and multi-parameter evaluation) that grades filling length, lateral seal and voids from intra-oral periapical radiographs.',
-      '**RCT-PEARL dataset** [J.1], accepted for publication in Scientific Data (Nature Portfolio): helped define the annotation protocol, built custom annotation software, and handled de-identification and quality control for 1,311 radiographs with 2,241 instance-annotated fillings, root apex keypoints and per-filling expert quality labels, released with an official split balanced on filling-level labels.',
+      '**RCT-PEARL dataset** [J.1], accepted for publication in Scientific Data (Nature Portfolio, IF 7.2): helped define the annotation protocol, built custom annotation software, and handled de-identification and quality control for 1,311 radiographs with 2,241 instance-annotated fillings, root apex keypoints and per-filling expert quality labels, released with an official split balanced on filling-level labels.',
       'Benchmarked the dataset for filling instance segmentation (YOLO11n-Seg), root apex keypoint detection (YOLOv8n / YOLO11n-Pose) and per-filling quality classification (ResNet18/34).',
       '**Interpretable grading** [J.2]: YOLO11n, **Mask2Former** instance segmentation so multi-rooted teeth are graded root by root, and UPerNet, followed by **training-free geometric and intensity rules** with visual evidence for every verdict.',
       'Reached test accuracies of **0.81, 0.76 and 0.83** (AUC 0.79 and 0.89 for seal and voids), beating a direct ResNet34 classifier on macro-F1 for all three tasks.',
