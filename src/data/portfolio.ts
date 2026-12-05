@@ -164,7 +164,7 @@ export const research: ResearchTheme[] = [
         status: 'Co-first and corresponding author, in preparation for Array (Elsevier)',
         details: [
           'Pipeline: YOLO11n, Mask2Former instance segmentation so multi-rooted teeth are graded root by root, and UPerNet.',
-          'Built on RCT-PEARL, a public dataset of 1,311 periapical radiographs with 2,241 instance-annotated fillings, now under review at Scientific Data. I helped define the annotation protocol, built the annotation software, and handled de-identification and quality control.',
+          'Built on RCT-PEARL, a public dataset of 1,311 periapical radiographs with 2,241 instance-annotated fillings, accepted for publication in Scientific Data (Nature Portfolio). I helped define the annotation protocol, built the annotation software, and handled de-identification and quality control.',
           'Final-year project with the Faculty of Dental Sciences, which I co-led.',
         ],
         links: [
@@ -186,6 +186,17 @@ export const research: ResearchTheme[] = [
 ];
 
 export const news: NewsItem[] = [
+  {
+    id: 'news-rct-pearl-accepted',
+    date: 'Dec. 2026',
+    category: 'Publication',
+    title: 'RCT-PEARL dataset paper accepted for publication in Scientific Data (Nature Portfolio)',
+    description:
+      '"RCT-PEARL: Annotated Periapical Radiograph Dataset for AI-Based Quality Assessment of Root Canal Treatment" — a public dataset of 1,311 periapical radiographs with 2,241 instance-annotated fillings and per-filling expert quality labels.',
+    url: 'https://drive.google.com/file/d/1vNGXSrYg1ynOUYflHSfeVK_Rrfe_cPHY/view?usp=sharing',
+    urlLabel: 'Dataset paper',
+    highlight: true,
+  },
   {
     id: 'news-00',
     date: 'Sep. 2026',
@@ -528,10 +539,9 @@ export const publications: Publication[] = [
     id: 'pub-2b',
     title: 'RCT-PEARL: Annotated Periapical Radiograph Dataset for AI-Based Quality Assessment of Root Canal Treatment',
     authors: 'Sumudu Rasnayaka, Rasika Manori Jayasinghe, Anuruddhi Hewage, Manil Fonseka, Chandula Adhikari, Sandeep Dassanayake, Kaumini Adikari, Isuru Nawinne, Roshan Ragel, Ruwan Jayasinghe',
-    venue: 'Scientific Data',
+    venue: 'Scientific Data (Nature Portfolio), accepted for publication',
     year: '2026',
     abbr: 'Sci. Data',
-    status: 'Under review — awaiting second review',
     description: [
       'A public dataset of 1,311 anonymized intraoral periapical radiographs of root canal treated teeth, with 2,241 instance-annotated fillings, root apex keypoints, and per-filling expert quality labels for filling length, lateral seal, voids, and irregularities.',
       'Helped define the annotation protocol, built custom annotation software, and handled de-identification and quality control of the released dataset.',
